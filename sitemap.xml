@@ -1,9 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://jihadalqudsi.my.id/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://jihadalqudsi.my.id/sertifikat.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://jihadalqudsi.my.id/understanding_data.jpg</image:loc>
+      <image:title>Sertifikat MySkill Understanding Data, Jihad Al Qudsi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jihadalqudsi.my.id/understanding_bussiness_process.jpg</image:loc>
+      <image:title>Sertifikat MySkill Understanding Business Process, Jihad Al Qudsi</image:title>
+    </image:image>
   </url>
 </urlset>
