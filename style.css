@@ -3118,3 +3118,8 @@ img, svg { -webkit-user-drag: none; user-drag: none; }
 
 /* Tombol sertifikat di bagian Tentang */
 .about__links { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: center; margin-top: 1.6rem; }
+
+/* Logo teknologi di kartu skill (html.png, css.png, js.png) */
+.skill__icon { width: 2.8rem; height: 2.8rem; }
+.skill__icon--logo { background: none; }
+.skill__icon--logo img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .35)); }
