@@ -900,3 +900,253 @@ if (contactForm) contactForm.addEventListener("submit", async function (event) {
     window.__paintSplat(e.clientX, e.clientY, 0.8);
   }, { passive: true });
 })();
+
+// ============================================================
+// FX: text scramble + animasi masuk untuk Pengalaman sampai Footer
+// (juga dipakai di sertifikat.html). Dimatikan otomatis kalau pengguna
+// memilih animasi dikurangi. Gaya ada di style.css bagian "FX".
+// ============================================================
+(function () {
+  "use strict";
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) return;
+
+  const root = document.documentElement;
+  root.classList.add("fx");
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const all = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = (s) => s[(Math.random() * s.length) | 0];
+  const UP = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", LO = "abcdefghijklmnopqrstuvwxyz", DG = "0123456789", SY = "#%&*+<>/=?$@";
+
+  function glyph(c) {
+    if (Math.random() < 0.16 && /[A-Za-z0-9]/.test(c)) return pick(SY);
+    if (/[A-Z]/.test(c)) return pick(UP);
+    if (/[a-z]/.test(c)) return pick(LO);
+    if (/[0-9]/.test(c)) return pick(DG);
+    return null; // tanda baca dibiarkan
+  }
+
+  // ---------- Siapkan elemen: pecah per huruf (label asli tetap untuk pembaca layar & mesin pencari) ----------
+  function prep(el) {
+    if (el.__sx) return el.__sx;
+    if (el.children.length) return null;
+    const text = el.textContent.replace(/\s+/g, " ").trim();
+    if (!text) return null;
+    const label = document.createElement("span");
+    label.className = "visually-hidden";
+    label.textContent = text;
+    const wrap = document.createElement("span");
+    wrap.className = "sx";
+    wrap.setAttribute("aria-hidden", "true");
+    const chars = [];
+    text.split(" ").forEach(function (word, wi, words) {
+      const w = document.createElement("span");
+      w.className = "sx-w";
+      Array.from(word).forEach(function (c) {
+        const s = document.createElement("span");
+        s.className = "sx-c";
+        s.dataset.c = c;
+        s.textContent = c;
+        w.append(s);
+        chars.push(s);
+      });
+      wrap.append(w);
+      if (wi < words.length - 1) wrap.append(document.createTextNode(" "));
+    });
+    el.textContent = "";
+    el.append(label, wrap);
+    el.classList.add("sx-on");
+    el.__sx = { chars: chars, running: false };
+    return el.__sx;
+  }
+
+  // ---------- Animasi scramble ----------
+  function run(el, opts) {
+    opts = opts || {};
+    const s = prep(el);
+    if (!s || s.running) return;
+    s.running = true;
+
+    // Kunci lebar tiap huruf supaya tata letak tidak bergeser selama acak.
+    s.chars.forEach(function (c) { c.style.width = ""; c.textContent = c.dataset.c; c.classList.remove("sx-scr"); });
+    const widths = s.chars.map(function (c) { return parseFloat(getComputedStyle(c).width) || 0; });
+    s.chars.forEach(function (c, i) { c.style.width = widths[i] + "px"; });
+
+    const n = s.chars.length;
+    const quick = !!opts.quick;
+    const spread = quick ? 380 : Math.min(1100, 380 + n * 26);
+    const t0 = performance.now() + (opts.delay || 0);
+    const plan = s.chars.map(function (c, i) {
+      const start = quick ? (i / n) * 80 : (i / n) * spread * 0.6 + rand(0, 140);
+      return { c: c, ch: c.dataset.c, start: start, end: start + (quick ? rand(160, 300) : rand(320, 620)), last: 0, fin: false };
+    });
+    if (quick) s.chars.forEach(function (c) { c.classList.add("on"); });
+
+    function frame(now) {
+      const t = now - t0;
+      if (t < 0) { requestAnimationFrame(frame); return; }
+      let live = false;
+      for (let i = 0; i < plan.length; i++) {
+        const p = plan[i];
+        if (p.fin) continue;
+        if (t >= p.end) {
+          p.fin = true;
+          p.c.textContent = p.ch;
+          p.c.classList.remove("sx-scr");
+          p.c.classList.add("on");
+          continue;
+        }
+        live = true;
+        if (t >= p.start) {
+          p.c.classList.add("on", "sx-scr");
+          if (now - p.last > 48) {
+            p.last = now;
+            const g = glyph(p.ch);
+            p.c.textContent = g === null ? p.ch : g;
+          }
+        }
+      }
+      if (live) {
+        requestAnimationFrame(frame);
+      } else {
+        s.chars.forEach(function (c) { c.style.width = ""; });
+        s.running = false;
+        el.classList.add("sx-done");
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- Daftar elemen yang di-scramble ----------
+  const headings = all(".chapter--ink .chapter__head h1, .chapter--ink .chapter__head h2");
+  const smalls = all([
+    ".trail h3", ".trail .tag", ".trail time", ".work__info h3", ".work__lead", ".work__tags li",
+    ".skill h3", ".cert__title", ".cert .tag", ".site-footer__title", ".site-footer__kicker",
+    ".site-footer__col h3", ".crumbs span:last-child"
+  ].join(","));
+
+  const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+
+  // Judul: tiap baris (about__line / about__brush) di-scramble berurutan.
+  const headParts = new Map();
+  headings.forEach(function (h) {
+    const parts = all(".about__line, .about__brush", h).filter(function (p) { return !p.children.length; });
+    const list = parts.length ? parts : (h.children.length ? [] : [h]);
+    list.forEach(prep);
+    headParts.set(h, list);
+  });
+  smalls.forEach(prep);
+
+  const textObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      textObserver.unobserve(el);
+      fontsReady.then(function () {
+        if (headParts.has(el)) {
+          headParts.get(el).forEach(function (part, i) { run(part, { delay: 150 + i * 420 }); });
+        } else {
+          const sibs = Array.from(el.parentElement.children);
+          run(el, { delay: Math.min(sibs.indexOf(el), 6) * 90 });
+        }
+      });
+    });
+  }, { threshold: 0.01, rootMargin: "0px 0px -8% 0px" });
+  headings.forEach(function (h) { if (headParts.get(h).length) textObserver.observe(h); });
+  smalls.forEach(function (el) { if (el.__sx) textObserver.observe(el); });
+
+  // Arahkan kursor ke tulisan: diacak sebentar lagi.
+  if (fine) {
+    const again = function (el) {
+      el.addEventListener("pointerenter", function () {
+        if (el.classList.contains("sx-done")) run(el, { quick: true });
+      });
+    };
+    headParts.forEach(function (list) { list.forEach(again); });
+    smalls.forEach(function (el) { if (el.__sx) again(el); });
+  }
+
+  // ---------- Paragraf: kata naik satu per satu ----------
+  const paras = all(".chapter--ink .chapter__head p, .cert-intro, .work__text > p, .cert__info > p, .trail p").filter(function (p) { return !p.children.length; });
+  paras.forEach(function (p) {
+    const words = p.textContent.replace(/\s+/g, " ").trim().split(" ");
+    p.textContent = "";
+    words.forEach(function (word, i) {
+      const wd = document.createElement("span");
+      wd.className = "wd";
+      const inner = document.createElement("span");
+      inner.textContent = word;
+      inner.style.setProperty("--i", Math.min(i, 40));
+      wd.append(inner);
+      p.append(wd);
+      if (i < words.length - 1) p.append(document.createTextNode(" "));
+    });
+    p.classList.add("wd-on");
+  });
+  const wordObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("wd-in");
+      wordObserver.unobserve(e.target);
+    });
+  }, { threshold: 0.2, rootMargin: "0px 0px -6% 0px" });
+  paras.forEach(function (p) { wordObserver.observe(p); });
+
+  // ---------- Animasi masuk kartu, jendela, formulir, footer ----------
+  function countUp(el) {
+    const b = el.querySelector(".skill__meta b");
+    if (!b) return;
+    const target = parseInt(b.textContent, 10) || 0;
+    const t0 = performance.now() + 300;
+    const dur = 1100;
+    b.textContent = "0%";
+    (function step(now) {
+      const t = Math.min(Math.max((now - t0) / dur, 0), 1);
+      b.textContent = Math.round(target * (1 - Math.pow(1 - t, 3))) + "%";
+      if (t < 1) requestAnimationFrame(step);
+    })(performance.now());
+  }
+
+  const fxTargets = all(".skill, .work__frame, .contact-form, .cert__meta > div, .site-footer__about, .site-footer__col");
+  // Elemen yang di-clip (tirai/sapuan) tidak terbaca IntersectionObserver, jadi induknya yang diamati.
+  const triggers = new Map();
+  const fxObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      fxObserver.unobserve(e.target);
+      (triggers.get(e.target) || []).forEach(function (el) {
+        el.classList.add("fx-in");
+        if (el.classList.contains("skill")) countUp(el);
+      });
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  fxTargets.forEach(function (el) {
+    const sibs = Array.from(el.parentElement.children);
+    const i = Math.min(sibs.indexOf(el), 8);
+    el.style.setProperty("--fd", i * 110 + "ms");
+    el.style.setProperty("--k", i);
+    const trg = el.matches(".work__frame, .contact-form") ? el.parentElement : el;
+    if (!triggers.has(trg)) { triggers.set(trg, []); fxObserver.observe(trg); }
+    triggers.get(trg).push(el);
+  });
+
+  // ---------- Kartu skill: miring 3D + kilau mengikuti kursor ----------
+  if (fine) {
+    all(".skill").forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+        card.style.setProperty("--ry", ((x - 0.5) * 12).toFixed(2) + "deg");
+        card.style.setProperty("--rx", ((0.5 - y) * 10).toFixed(2) + "deg");
+      }, { passive: true });
+      card.addEventListener("pointerleave", function () {
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+      });
+    });
+  }
+})();
