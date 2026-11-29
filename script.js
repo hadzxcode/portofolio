@@ -140,9 +140,9 @@ setActiveSection("home");
 // Mengirim formulir ke email melalui layanan FormSubmit.
 const contactForm = document.querySelector(".contact-form");
 const formStatus = document.querySelector(".form-status");
-const submitButton = contactForm.querySelector('button[type="submit"]');
+const submitButton = contactForm ? contactForm.querySelector('button[type="submit"]') : null;
 
-contactForm.addEventListener("submit", async function (event) {
+if (contactForm) contactForm.addEventListener("submit", async function (event) {
   event.preventDefault();
   formStatus.textContent = "Mengirim pesan...";
   formStatus.dataset.state = "";
@@ -251,7 +251,7 @@ contactForm.addEventListener("submit", async function (event) {
   const flowLayers = [].map(function (item) { return [all(item[0]), item[1]]; });
 
   let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
-  let heroVisible = true;
+  let heroVisible = !!hero;
   let frameRequested = false;
 
   function requestFrame() {
@@ -273,7 +273,7 @@ contactForm.addEventListener("submit", async function (event) {
         const yy = y * layer[1] - currentY * layer[2];
         layer[0].style.translate = x.toFixed(2) + "px " + yy.toFixed(2) + "px";
       });
-      heroContent.style.opacity = clamp(1 - y / (window.innerHeight * 0.85), 0, 1).toFixed(3);
+      if (heroContent) heroContent.style.opacity = clamp(1 - y / (window.innerHeight * 0.85), 0, 1).toFixed(3);
     }
 
     flowLayers.forEach(function (group) {
@@ -302,12 +302,12 @@ contactForm.addEventListener("submit", async function (event) {
 
   if (!reduce) {
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
+      if (hero) new IntersectionObserver(function (entries) {
         heroVisible = entries[0].isIntersecting;
       }).observe(hero);
     }
 
-    if (fine) {
+    if (fine && hero) {
       hero.addEventListener("pointermove", function (event) {
         targetX = event.clientX / window.innerWidth - 0.5;
         targetY = event.clientY / window.innerHeight - 0.5;
