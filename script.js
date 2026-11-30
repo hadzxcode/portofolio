@@ -224,7 +224,7 @@ if (contactForm) contactForm.addEventListener("submit", async function (event) {
           }
         });
       },
-      { threshold: 0.15, rootMargin: "0px 0px -6% 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px -6% 0px" }
     );
     revealTargets.forEach(function (el) { revealObserver.observe(el); });
   } else {
@@ -983,6 +983,7 @@ if (contactForm) contactForm.addEventListener("submit", async function (event) {
     const s = prep(el);
     if (!s || s.running) return;
     s.running = true;
+    const tok = s.token = (s.token || 0) + 1;
 
     // Kunci lebar tiap huruf supaya tata letak tidak bergeser selama acak.
     s.chars.forEach(function (c) { c.style.width = ""; c.textContent = c.dataset.c; c.classList.remove("sx-scr"); });
@@ -1000,6 +1001,7 @@ if (contactForm) contactForm.addEventListener("submit", async function (event) {
     if (quick) s.chars.forEach(function (c) { c.classList.add("on"); });
 
     function frame(now) {
+      if (s.token !== tok) return; // dibatalkan (elemen sudah keluar layar)
       const t = now - t0;
       if (t < 0) { requestAnimationFrame(frame); return; }
       let live = false;
@@ -1034,11 +1036,35 @@ if (contactForm) contactForm.addEventListener("submit", async function (event) {
     requestAnimationFrame(frame);
   }
 
+  // Kembalikan elemen ke keadaan "belum tampil" supaya animasi bisa diputar lagi saat masuk layar.
+  function reset(el) {
+    const s = el.__sx;
+    if (!s) return;
+    s.token = (s.token || 0) + 1;
+    s.running = false;
+    s.chars.forEach(function (c) {
+      c.style.width = "";
+      c.textContent = c.dataset.c;
+      c.classList.remove("on", "sx-scr");
+    });
+    el.classList.remove("sx-done");
+  }
+
+  // Tunggu layar loading selesai dan font siap, supaya animasi pertama terlihat jelas.
+  const root2 = document.documentElement;
+  const startGate = new Promise(function (resolve) {
+    if (!root2.classList.contains("is-loading")) { resolve(); return; }
+    const mo = new MutationObserver(function () {
+      if (!root2.classList.contains("is-loading")) { mo.disconnect(); resolve(); }
+    });
+    mo.observe(root2, { attributes: true, attributeFilter: ["class"] });
+  });
+
   // ---------- Daftar elemen yang di-scramble ----------
   const headings = all(".chapter--ink .chapter__head h1, .chapter--ink .chapter__head h2, .about .chapter__head h2");
   const smalls = all([
     ".trail h3", ".trail .tag", ".trail time", ".work__info h3", ".work__lead", ".work__tags li",
-    ".skill h3", ".cert__title", ".cert .tag", ".site-footer__title", ".site-footer__kicker",
+    ".skill h3", ".cert__title", ".cert-group__title", ".cert .tag", ".site-footer__title", ".site-footer__kicker",
     ".site-footer__col h3", ".crumbs span:last-child",
     ".about .eyebrow", ".facts dt", ".facts dd", ".about__photo figcaption",
     ".about__intro small", ".about__intro span",
@@ -1069,10 +1095,13 @@ if (contactForm) contactForm.addEventListener("submit", async function (event) {
 
   const textObserver = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
       const el = e.target;
-      textObserver.unobserve(el);
-      fontsReady.then(function () {
+      if (!e.isIntersecting) {
+        // Keluar layar: sembunyikan lagi, supaya saat kembali ke sini animasinya main ulang.
+        if (headParts.has(el)) headParts.get(el).forEach(reset); else reset(el);
+        return;
+      }
+      Promise.all([fontsReady, startGate]).then(function () {
         if (headParts.has(el)) {
           headParts.get(el).forEach(function (part, i) { run(part, { delay: 150 + i * 420 }); });
         } else {
@@ -1084,7 +1113,7 @@ if (contactForm) contactForm.addEventListener("submit", async function (event) {
   }, { threshold: 0.01, rootMargin: "0px 0px -8% 0px" });
   headings.forEach(function (h) { if (headParts.get(h).length) textObserver.observe(h); });
   smalls.forEach(function (el) { if (el.__sx) textObserver.observe(el); });
-  fontsReady.then(function () {
+  Promise.all([fontsReady, startGate]).then(function () {
     navTexts.forEach(function (el, i) { if (el.__sx) run(el, { delay: 250 + i * 70 }); });
   });
 
@@ -1131,11 +1160,18 @@ if (contactForm) contactForm.addEventListener("submit", async function (event) {
   });
   const wordObserver = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      e.target.classList.add("wd-in");
-      wordObserver.unobserve(e.target);
+      if (e.isIntersecting) {
+        startGate.then(function () {
+          // Pastikan masih terlihat sebelum memutar animasi
+          if (e.target.__inView) e.target.classList.add("wd-in");
+        });
+        e.target.__inView = true;
+      } else {
+        e.target.__inView = false;
+        e.target.classList.remove("wd-in");
+      }
     });
-  }, { threshold: 0.2, rootMargin: "0px 0px -6% 0px" });
+  }, { threshold: 0.05, rootMargin: "0px 0px -6% 0px" });
   paras.forEach(function (p) { wordObserver.observe(p); });
 
   // ---------- Animasi masuk kartu, jendela, formulir, footer ----------
