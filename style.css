@@ -3252,3 +3252,20 @@ img, svg { -webkit-user-drag: none; user-drag: none; }
   -webkit-text-fill-color: transparent;
 }
 .hero__line .sx-c.sx-scr { background: none; }
+
+/* Halaman sertifikat: kelompok, rasio gambar per sertifikat, sertifikat tegak */
+.cert-group + .cert-group { margin-top: clamp(4rem, 8vw, 6.5rem); }
+.cert-group { scroll-margin-top: 7rem; }
+.cert-group__title {
+  display: flex; align-items: center; gap: 1rem;
+  margin: 0 0 clamp(2rem, 4vw, 3rem);
+  color: var(--color-red-soft);
+  font: 400 clamp(1.3rem, 2.4vw, 1.8rem) / 1.1 var(--font-display);
+  letter-spacing: .06em; text-transform: uppercase;
+}
+.cert-group__title::after { content: ""; flex: 1; height: 1px; background: var(--color-line); }
+.cert .work__screen { aspect-ratio: var(--ar, 1500 / 844); }
+.cert .work__screen img { object-fit: cover; }
+@media (min-width: 760px) {
+  .cert--portrait { grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); align-items: start; gap: 2.4rem; }
+}
