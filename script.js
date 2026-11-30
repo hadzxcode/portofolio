@@ -930,21 +930,29 @@ if (contactForm) contactForm.addEventListener("submit", async function (event) {
   // ---------- Siapkan elemen: pecah per huruf (label asli tetap untuk pembaca layar & mesin pencari) ----------
   function prep(el) {
     if (el.__sx) return el.__sx;
-    if (el.children.length) return null;
-    const text = el.textContent.replace(/\s+/g, " ").trim();
+    // Elemen berisi teks saja, atau satu simpul teks di samping ikon/panah (anak elemen dibiarkan).
+    let node = null;
+    if (el.children.length) {
+      const tns = Array.from(el.childNodes).filter(function (n) { return n.nodeType === 3 && n.textContent.trim(); });
+      if (tns.length !== 1) return null;
+      node = tns[0];
+    }
+    const raw = node ? node.textContent : el.textContent;
+    const text = raw.replace(/\s+/g, " ").trim();
     if (!text) return null;
-    const label = document.createElement("span");
+    // Tag khusus (bukan <span>) supaya tidak terkena aturan CSS "x span" milik bagian lain.
+    const label = document.createElement("sx-l");
     label.className = "visually-hidden";
     label.textContent = text;
-    const wrap = document.createElement("span");
+    const wrap = document.createElement("sx-r");
     wrap.className = "sx";
     wrap.setAttribute("aria-hidden", "true");
     const chars = [];
     text.split(" ").forEach(function (word, wi, words) {
-      const w = document.createElement("span");
+      const w = document.createElement("sx-w");
       w.className = "sx-w";
       Array.from(word).forEach(function (c) {
-        const s = document.createElement("span");
+        const s = document.createElement("sx-c");
         s.className = "sx-c";
         s.dataset.c = c;
         s.textContent = c;
@@ -954,8 +962,16 @@ if (contactForm) contactForm.addEventListener("submit", async function (event) {
       wrap.append(w);
       if (wi < words.length - 1) wrap.append(document.createTextNode(" "));
     });
-    el.textContent = "";
-    el.append(label, wrap);
+    if (node) {
+      const frag = document.createDocumentFragment();
+      if (/^\s/.test(raw)) frag.append(document.createTextNode(" "));
+      frag.append(label, wrap);
+      if (/\s$/.test(raw)) frag.append(document.createTextNode(" "));
+      node.replaceWith(frag);
+    } else {
+      el.textContent = "";
+      el.append(label, wrap);
+    }
     el.classList.add("sx-on");
     el.__sx = { chars: chars, running: false };
     return el.__sx;
@@ -971,7 +987,7 @@ if (contactForm) contactForm.addEventListener("submit", async function (event) {
     // Kunci lebar tiap huruf supaya tata letak tidak bergeser selama acak.
     s.chars.forEach(function (c) { c.style.width = ""; c.textContent = c.dataset.c; c.classList.remove("sx-scr"); });
     const widths = s.chars.map(function (c) { return parseFloat(getComputedStyle(c).width) || 0; });
-    s.chars.forEach(function (c, i) { c.style.width = widths[i] + "px"; });
+    s.chars.forEach(function (c, i) { if (widths[i] > 0) c.style.width = widths[i] + "px"; });
 
     const n = s.chars.length;
     const quick = !!opts.quick;
@@ -1019,18 +1035,31 @@ if (contactForm) contactForm.addEventListener("submit", async function (event) {
   }
 
   // ---------- Daftar elemen yang di-scramble ----------
-  const headings = all(".chapter--ink .chapter__head h1, .chapter--ink .chapter__head h2");
+  const headings = all(".chapter--ink .chapter__head h1, .chapter--ink .chapter__head h2, .about .chapter__head h2");
   const smalls = all([
     ".trail h3", ".trail .tag", ".trail time", ".work__info h3", ".work__lead", ".work__tags li",
     ".skill h3", ".cert__title", ".cert .tag", ".site-footer__title", ".site-footer__kicker",
-    ".site-footer__col h3", ".crumbs span:last-child"
+    ".site-footer__col h3", ".crumbs span:last-child",
+    ".about .eyebrow", ".facts dt", ".facts dd", ".about__photo figcaption",
+    ".about__intro small", ".about__intro span",
+    ".hero .eyebrow", ".hero__line", ".hero__description",
+    ".button", ".text-link", ".play-button > span:last-child",
+    ".site-footer__col a", ".site-footer__bar p", ".site-footer__about p"
   ].join(","));
+  // Navbar dan merek: langsung jalan saat halaman dibuka dan tiap kali disorot kursor.
+  const navTexts = all(".site-nav a, .brand__text strong, .brand__text small");
+  navTexts.forEach(prep);
 
   const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
 
   // Judul: tiap baris (about__line / about__brush) di-scramble berurutan.
   const headParts = new Map();
   headings.forEach(function (h) {
+    // Judul Tentang sudah dipecah per huruf oleh blok di atas: kembalikan dulu ke teks utuh.
+    all(".about__line.is-split, .about__brush.is-split", h).forEach(function (p) {
+      const lab = p.querySelector(":scope > .visually-hidden");
+      if (lab) { p.textContent = lab.textContent; p.classList.remove("is-split"); }
+    });
     const parts = all(".about__line, .about__brush", h).filter(function (p) { return !p.children.length; });
     const list = parts.length ? parts : (h.children.length ? [] : [h]);
     list.forEach(prep);
@@ -1055,6 +1084,9 @@ if (contactForm) contactForm.addEventListener("submit", async function (event) {
   }, { threshold: 0.01, rootMargin: "0px 0px -8% 0px" });
   headings.forEach(function (h) { if (headParts.get(h).length) textObserver.observe(h); });
   smalls.forEach(function (el) { if (el.__sx) textObserver.observe(el); });
+  fontsReady.then(function () {
+    navTexts.forEach(function (el, i) { if (el.__sx) run(el, { delay: 250 + i * 70 }); });
+  });
 
   // Arahkan kursor ke tulisan: diacak sebentar lagi.
   if (fine) {
@@ -1065,23 +1097,36 @@ if (contactForm) contactForm.addEventListener("submit", async function (event) {
     };
     headParts.forEach(function (list) { list.forEach(again); });
     smalls.forEach(function (el) { if (el.__sx) again(el); });
+    navTexts.forEach(function (el) { if (el.__sx) again(el); });
   }
 
   // ---------- Paragraf: kata naik satu per satu ----------
-  const paras = all(".chapter--ink .chapter__head p, .cert-intro, .work__text > p, .cert__info > p, .trail p").filter(function (p) { return !p.children.length; });
+  const paras = all(".chapter--ink .chapter__head p, .cert-intro, .work__text > p, .cert__info > p, .trail p, .about__text");
   paras.forEach(function (p) {
-    const words = p.textContent.replace(/\s+/g, " ").trim().split(" ");
-    p.textContent = "";
-    words.forEach(function (word, i) {
-      const wd = document.createElement("span");
-      wd.className = "wd";
-      const inner = document.createElement("span");
-      inner.textContent = word;
-      inner.style.setProperty("--i", Math.min(i, 40));
-      wd.append(inner);
-      p.append(wd);
-      if (i < words.length - 1) p.append(document.createTextNode(" "));
-    });
+    let n = 0;
+    // Pecah tiap simpul teks (termasuk di dalam <strong>) menjadi kata; elemen pembungkus tetap utuh.
+    (function walk(node) {
+      Array.from(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          const words = c.textContent.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          words.forEach(function (w) {
+            if (!w) return;
+            if (/^\s+$/.test(w)) { frag.append(document.createTextNode(" ")); return; }
+            const wd = document.createElement("span");
+            wd.className = "wd";
+            const inner = document.createElement("span");
+            inner.textContent = w;
+            inner.style.setProperty("--i", Math.min(n++, 46));
+            wd.append(inner);
+            frag.append(wd);
+          });
+          c.replaceWith(frag);
+        } else if (c.nodeType === 1) {
+          walk(c);
+        }
+      });
+    })(p);
     p.classList.add("wd-on");
   });
   const wordObserver = new IntersectionObserver(function (entries) {
