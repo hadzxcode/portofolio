@@ -3237,3 +3237,18 @@ img, svg { -webkit-user-drag: none; user-drag: none; }
   0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-red) 50%, transparent); }
   70%, 100% { box-shadow: 0 0 0 16px transparent; }
 }
+
+/* Tentang: tombol berdenyut, cahaya latar melayang */
+.fx .about__links .button--primary { animation: fx-pulse 2.8s ease-out 2s infinite; }
+.fx .about__glow { animation: fx-glow 18s ease-in-out infinite alternate; }
+
+/* Scramble juga di Hero: gradasi judul pindah ke tiap huruf */
+.hero__line.sx-on { background: none; }
+.hero__line .sx-c {
+  background: linear-gradient(180deg, #ffffff 15%, #aab4b2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.hero__line .sx-c.sx-scr { background: none; }
