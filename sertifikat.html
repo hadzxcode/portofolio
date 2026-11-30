@@ -7,13 +7,12 @@
   <!-- ========================================================
        SEO HALAMAN SERTIFIKAT
        URL halaman: https://jihadalqudsi.my.id/sertifikat.html
-       Tambah sertifikat baru: salin satu blok <li class="cert"> di bawah,
-       lalu tambahkan satu objek di JSON-LD (hasCredential + daftar credential)
-       dan satu entri <url> di sitemap.xml.
+       Halaman ini dibuat oleh skrip pembuat, tetapi bisa diubah manual: salin satu blok <li class="cert"> di bawah,
+       lalu tambahkan satu objek credential dan ImageObject di JSON-LD, dan satu entri <image:image> di sitemap.xml.
        ======================================================== -->
-  <title>Sertifikat Jihad Al Qudsi | Belajar Data di MySkill</title>
-  <meta name="description" content="Sertifikat resmi MySkill milik Jihad Al Qudsi: Understanding Data dan Understanding Business Process (topik Basic Data), kursus e-learning November 2026.">
-  <meta name="keywords" content="Sertifikat Jihad Al Qudsi, Jihad Al Qudsi MySkill, sertifikat MySkill, Understanding Data, Understanding Business Process, Basic Data, kursus data MySkill, portofolio Jihad Al Qudsi">
+  <title>Sertifikat Jihad Al Qudsi | MySkill, Microsoft, UNITY &amp; LKS</title>
+  <meta name="description" content="Sertifikat dan piagam Jihad Al Qudsi: MySkill, Microsoft Excel 2019 Associate, CodePolitan, Cyber Academy, UI/UX, UNITY #14 UNY, dan Juara 3 LKS Web Technologies.">
+  <meta name="keywords" content="Sertifikat Jihad Al Qudsi, Jihad Al Qudsi MySkill, sertifikat MySkill, Microsoft Office Specialist Excel 2019, CodePolitan, Cyber Academy, Workshop UI/UX, UNITY UNY Data Mining, Juara 3 LKS Web Technologies, portofolio Jihad Al Qudsi">
   <meta name="author" content="Jihad Al Qudsi">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://jihadalqudsi.my.id/sertifikat.html">
@@ -26,8 +25,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jihad Al Qudsi">
   <meta property="og:locale" content="id_ID">
-  <meta property="og:title" content="Sertifikat Jihad Al Qudsi | Belajar Data di MySkill">
-  <meta property="og:description" content="Sertifikat resmi MySkill milik Jihad Al Qudsi: Understanding Data dan Understanding Business Process.">
+  <meta property="og:title" content="Sertifikat Jihad Al Qudsi | MySkill, Microsoft, UNITY &amp; LKS">
+  <meta property="og:description" content="Sertifikat dan piagam Jihad Al Qudsi dari MySkill, Microsoft, CodePolitan, Cyber Academy, UNY, dan LKS SMK Kudus.">
   <meta property="og:url" content="https://jihadalqudsi.my.id/sertifikat.html">
   <meta property="og:image" content="https://jihadalqudsi.my.id/understanding_data.jpg">
   <meta property="og:image:width" content="1500">
@@ -36,8 +35,8 @@
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sertifikat Jihad Al Qudsi | Belajar Data di MySkill">
-  <meta name="twitter:description" content="Sertifikat resmi MySkill milik Jihad Al Qudsi: Understanding Data dan Understanding Business Process.">
+  <meta name="twitter:title" content="Sertifikat Jihad Al Qudsi | MySkill, Microsoft, UNITY &amp; LKS">
+  <meta name="twitter:description" content="Sertifikat dan piagam Jihad Al Qudsi dari MySkill, Microsoft, CodePolitan, Cyber Academy, UNY, dan LKS SMK Kudus.">
   <meta name="twitter:image" content="https://jihadalqudsi.my.id/understanding_data.jpg">
 
   <link rel="icon" type="image/png" href="jihad.png">
@@ -53,26 +52,93 @@
         "@id": "https://jihadalqudsi.my.id/#website",
         "url": "https://jihadalqudsi.my.id/",
         "name": "Jihad Al Qudsi",
-        "alternateName": ["Portofolio Jihad Al Qudsi", "Jihad Alqudsi"],
+        "alternateName": [
+          "Portofolio Jihad Al Qudsi",
+          "Jihad Alqudsi"
+        ],
         "inLanguage": "id-ID",
-        "publisher": { "@id": "https://jihadalqudsi.my.id/#person" }
+        "publisher": {
+          "@id": "https://jihadalqudsi.my.id/#person"
+        }
       },
       {
         "@type": "CollectionPage",
         "@id": "https://jihadalqudsi.my.id/sertifikat.html#webpage",
         "url": "https://jihadalqudsi.my.id/sertifikat.html",
-        "name": "Sertifikat Jihad Al Qudsi | Belajar Data di MySkill",
-        "description": "Kumpulan sertifikat resmi MySkill milik Jihad Al Qudsi: Understanding Data dan Understanding Business Process.",
-        "isPartOf": { "@id": "https://jihadalqudsi.my.id/#website" },
-        "about": { "@id": "https://jihadalqudsi.my.id/#person" },
-        "breadcrumb": { "@id": "https://jihadalqudsi.my.id/sertifikat.html#breadcrumb" },
-        "primaryImageOfPage": { "@id": "https://jihadalqudsi.my.id/sertifikat.html#img-understanding-data" },
+        "name": "Sertifikat Jihad Al Qudsi | MySkill, Microsoft, UNITY & LKS",
+        "description": "Kumpulan sertifikat dan piagam Jihad Al Qudsi: MySkill, Microsoft Excel 2019 Associate, CodePolitan, Cyber Academy, workshop UI/UX, UNITY #14 UNY, dan Juara 3 LKS Web Technologies.",
+        "isPartOf": {
+          "@id": "https://jihadalqudsi.my.id/#website"
+        },
+        "about": {
+          "@id": "https://jihadalqudsi.my.id/#person"
+        },
+        "breadcrumb": {
+          "@id": "https://jihadalqudsi.my.id/sertifikat.html#breadcrumb"
+        },
+        "primaryImageOfPage": {
+          "@id": "https://jihadalqudsi.my.id/sertifikat.html#img-understanding-data"
+        },
         "inLanguage": "id-ID",
         "mainEntity": {
           "@type": "ItemList",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "item": { "@id": "https://jihadalqudsi.my.id/sertifikat.html#understanding-data" } },
-            { "@type": "ListItem", "position": 2, "item": { "@id": "https://jihadalqudsi.my.id/sertifikat.html#understanding-business-process" } }
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@id": "https://jihadalqudsi.my.id/sertifikat.html#understanding-business-process"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@id": "https://jihadalqudsi.my.id/sertifikat.html#understanding-data"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@id": "https://jihadalqudsi.my.id/sertifikat.html#microsoft-excel-2019-associate"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@id": "https://jihadalqudsi.my.id/sertifikat.html#workshop-ui-ux-design"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "item": {
+                "@id": "https://jihadalqudsi.my.id/sertifikat.html#introduction-information-security"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "item": {
+                "@id": "https://jihadalqudsi.my.id/sertifikat.html#mengenal-pemrograman-komputer"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 7,
+              "item": {
+                "@id": "https://jihadalqudsi.my.id/sertifikat.html#unity-14-data-mining"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 8,
+              "item": {
+                "@id": "https://jihadalqudsi.my.id/sertifikat.html#juara-3-lks-web-technologies"
+              }
+            }
           ]
         }
       },
@@ -80,49 +146,117 @@
         "@type": "BreadcrumbList",
         "@id": "https://jihadalqudsi.my.id/sertifikat.html#breadcrumb",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://jihadalqudsi.my.id/" },
-          { "@type": "ListItem", "position": 2, "name": "Sertifikat", "item": "https://jihadalqudsi.my.id/sertifikat.html" }
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Beranda",
+            "item": "https://jihadalqudsi.my.id/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Sertifikat",
+            "item": "https://jihadalqudsi.my.id/sertifikat.html"
+          }
         ]
       },
       {
         "@type": "Person",
         "@id": "https://jihadalqudsi.my.id/#person",
         "name": "Jihad Al Qudsi",
-        "alternateName": ["Jihad", "Jihad Alqudsi", "hadzxcode"],
+        "alternateName": [
+          "Jihad",
+          "Jihad Alqudsi",
+          "hadzxcode"
+        ],
         "url": "https://jihadalqudsi.my.id/",
         "image": "https://jihadalqudsi.my.id/foto-jihad.jpg",
         "jobTitle": "Web Developer (Mahasiswa Sistem Informasi)",
-        "knowsAbout": ["Web Development", "Basic Data", "Business Process"],
+        "knowsAbout": [
+          "Web Development",
+          "Basic Data",
+          "Business Process",
+          "Microsoft Excel",
+          "UI/UX Design",
+          "Information Security",
+          "Data Mining"
+        ],
         "sameAs": [
           "https://github.com/hadzxcode",
           "https://www.linkedin.com/in/jihad-al-qudsi",
           "https://www.instagram.com/jhdalqdsii",
           "https://www.tiktok.com/@hadzxcode_real"
         ],
+        "award": [
+          "Juara 3 Lomba Kompetensi Siswa (LKS) SMK Kabupaten Kudus 2024, bidang Web Technologies"
+        ],
         "hasCredential": [
-          { "@id": "https://jihadalqudsi.my.id/sertifikat.html#understanding-data" },
-          { "@id": "https://jihadalqudsi.my.id/sertifikat.html#understanding-business-process" }
+          {
+            "@id": "https://jihadalqudsi.my.id/sertifikat.html#understanding-business-process"
+          },
+          {
+            "@id": "https://jihadalqudsi.my.id/sertifikat.html#understanding-data"
+          },
+          {
+            "@id": "https://jihadalqudsi.my.id/sertifikat.html#microsoft-excel-2019-associate"
+          },
+          {
+            "@id": "https://jihadalqudsi.my.id/sertifikat.html#workshop-ui-ux-design"
+          },
+          {
+            "@id": "https://jihadalqudsi.my.id/sertifikat.html#introduction-information-security"
+          },
+          {
+            "@id": "https://jihadalqudsi.my.id/sertifikat.html#mengenal-pemrograman-komputer"
+          },
+          {
+            "@id": "https://jihadalqudsi.my.id/sertifikat.html#unity-14-data-mining"
+          },
+          {
+            "@id": "https://jihadalqudsi.my.id/sertifikat.html#juara-3-lks-web-technologies"
+          }
         ]
       },
       {
         "@type": "Organization",
-        "@id": "https://myskill.id/#organization",
+        "@id": "https://jihadalqudsi.my.id/sertifikat.html#org-myskill",
         "name": "MySkill",
         "legalName": "PT Linimuda Inspirasi Negeri",
         "url": "https://myskill.id/"
       },
       {
-        "@type": "EducationalOccupationalCredential",
-        "@id": "https://jihadalqudsi.my.id/sertifikat.html#understanding-data",
-        "url": "https://jihadalqudsi.my.id/sertifikat.html#understanding-data",
-        "name": "Certificate of Course Completion: Understanding Data",
-        "description": "Sertifikat penyelesaian kursus e-learning Understanding Data (topik Basic Data) dari MySkill, atas nama Jihad Al Qudsi.",
-        "credentialCategory": "certificate",
-        "inLanguage": "en",
-        "dateCreated": "2026-11-26",
-        "about": "Basic Data",
-        "recognizedBy": { "@id": "https://myskill.id/#organization" },
-        "image": { "@id": "https://jihadalqudsi.my.id/sertifikat.html#img-understanding-data" }
+        "@type": "Organization",
+        "@id": "https://jihadalqudsi.my.id/sertifikat.html#org-microsoft",
+        "name": "Microsoft (Certiport)",
+        "url": "https://www.microsoft.com/"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://jihadalqudsi.my.id/sertifikat.html#org-codepolitan",
+        "name": "CodePolitan",
+        "url": "https://www.codepolitan.com/"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://jihadalqudsi.my.id/sertifikat.html#org-cyber",
+        "name": "Cyber Academy (Cyber Army Indonesia)"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://jihadalqudsi.my.id/sertifikat.html#org-himapro",
+        "name": "Himapro Sistem Informasi Universitas Muria Kudus",
+        "url": "https://www.umk.ac.id/"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://jihadalqudsi.my.id/sertifikat.html#org-uny",
+        "name": "Universitas Negeri Yogyakarta",
+        "url": "https://www.uny.ac.id/"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://jihadalqudsi.my.id/sertifikat.html#org-mkks",
+        "name": "MKKS SMK Kabupaten Kudus"
       },
       {
         "@type": "EducationalOccupationalCredential",
@@ -134,18 +268,125 @@
         "inLanguage": "en",
         "dateCreated": "2026-11-27",
         "about": "Basic Data",
-        "recognizedBy": { "@id": "https://myskill.id/#organization" },
-        "image": { "@id": "https://jihadalqudsi.my.id/sertifikat.html#img-understanding-business-process" }
+        "recognizedBy": {
+          "@id": "https://jihadalqudsi.my.id/sertifikat.html#org-myskill"
+        },
+        "image": {
+          "@id": "https://jihadalqudsi.my.id/sertifikat.html#img-understanding-business-process"
+        }
       },
       {
-        "@type": "ImageObject",
-        "@id": "https://jihadalqudsi.my.id/sertifikat.html#img-understanding-data",
-        "url": "https://jihadalqudsi.my.id/understanding_data.jpg",
-        "contentUrl": "https://jihadalqudsi.my.id/understanding_data.jpg",
-        "width": 1500,
-        "height": 844,
-        "caption": "Sertifikat MySkill Understanding Data atas nama Jihad Al Qudsi, 26 November 2026",
-        "representativeOfPage": true
+        "@type": "EducationalOccupationalCredential",
+        "@id": "https://jihadalqudsi.my.id/sertifikat.html#understanding-data",
+        "url": "https://jihadalqudsi.my.id/sertifikat.html#understanding-data",
+        "name": "Certificate of Course Completion: Understanding Data",
+        "description": "Sertifikat penyelesaian kursus e-learning Understanding Data (topik Basic Data) dari MySkill, atas nama Jihad Al Qudsi.",
+        "credentialCategory": "certificate",
+        "inLanguage": "en",
+        "dateCreated": "2026-11-26",
+        "about": "Basic Data",
+        "recognizedBy": {
+          "@id": "https://jihadalqudsi.my.id/sertifikat.html#org-myskill"
+        },
+        "image": {
+          "@id": "https://jihadalqudsi.my.id/sertifikat.html#img-understanding-data"
+        }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "@id": "https://jihadalqudsi.my.id/sertifikat.html#microsoft-excel-2019-associate",
+        "url": "https://jihadalqudsi.my.id/sertifikat.html#microsoft-excel-2019-associate",
+        "name": "Microsoft Office Specialist: Excel 2019 Associate",
+        "description": "Sertifikasi Microsoft Office Specialist Excel 2019 Associate atas nama Jihad Al Qudsi.",
+        "credentialCategory": "certificate",
+        "inLanguage": "en",
+        "dateCreated": "2026-09-27",
+        "recognizedBy": {
+          "@id": "https://jihadalqudsi.my.id/sertifikat.html#org-microsoft"
+        },
+        "image": {
+          "@id": "https://jihadalqudsi.my.id/sertifikat.html#img-microsoft-excel-2019-associate"
+        }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "@id": "https://jihadalqudsi.my.id/sertifikat.html#workshop-ui-ux-design",
+        "url": "https://jihadalqudsi.my.id/sertifikat.html#workshop-ui-ux-design",
+        "name": "Workshop UI/UX Design",
+        "description": "Sertifikat peserta Workshop UI/UX Design oleh Himapro Sistem Informasi Universitas Muria Kudus, atas nama Jihad Al Qudsi.",
+        "credentialCategory": "certificate",
+        "inLanguage": "id",
+        "dateCreated": "2023-11-11",
+        "recognizedBy": {
+          "@id": "https://jihadalqudsi.my.id/sertifikat.html#org-himapro"
+        },
+        "image": {
+          "@id": "https://jihadalqudsi.my.id/sertifikat.html#img-workshop-ui-ux-design"
+        }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "@id": "https://jihadalqudsi.my.id/sertifikat.html#introduction-information-security",
+        "url": "https://jihadalqudsi.my.id/sertifikat.html#introduction-information-security",
+        "name": "Introduction to Information Security",
+        "description": "Sertifikat penyelesaian kursus Introduction to Information Security dari Cyber Academy, atas nama Jihad Al Qudsi.",
+        "credentialCategory": "certificate",
+        "inLanguage": "en",
+        "dateCreated": "2023-11-11",
+        "recognizedBy": {
+          "@id": "https://jihadalqudsi.my.id/sertifikat.html#org-cyber"
+        },
+        "image": {
+          "@id": "https://jihadalqudsi.my.id/sertifikat.html#img-introduction-information-security"
+        }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "@id": "https://jihadalqudsi.my.id/sertifikat.html#mengenal-pemrograman-komputer",
+        "url": "https://jihadalqudsi.my.id/sertifikat.html#mengenal-pemrograman-komputer",
+        "name": "Mengenal Pemrograman Komputer",
+        "description": "Sertifikat penyelesaian kelas Mengenal Pemrograman Komputer di CodePolitan, atas nama Jihad Al Qudsi.",
+        "credentialCategory": "certificate",
+        "inLanguage": "id",
+        "dateCreated": "2023-05-22",
+        "recognizedBy": {
+          "@id": "https://jihadalqudsi.my.id/sertifikat.html#org-codepolitan"
+        },
+        "image": {
+          "@id": "https://jihadalqudsi.my.id/sertifikat.html#img-mengenal-pemrograman-komputer"
+        }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "@id": "https://jihadalqudsi.my.id/sertifikat.html#unity-14-data-mining",
+        "url": "https://jihadalqudsi.my.id/sertifikat.html#unity-14-data-mining",
+        "name": "UNITY #14: Peserta Data Mining",
+        "description": "Piagam penghargaan peserta Data Mining UNITY #14 Universitas Negeri Yogyakarta 2026, diikuti Jihad Al Qudsi bersama tim Universitas Muria Kudus.",
+        "credentialCategory": "award",
+        "inLanguage": "id",
+        "dateCreated": "2026-06",
+        "recognizedBy": {
+          "@id": "https://jihadalqudsi.my.id/sertifikat.html#org-uny"
+        },
+        "image": {
+          "@id": "https://jihadalqudsi.my.id/sertifikat.html#img-unity-14-data-mining"
+        }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "@id": "https://jihadalqudsi.my.id/sertifikat.html#juara-3-lks-web-technologies",
+        "url": "https://jihadalqudsi.my.id/sertifikat.html#juara-3-lks-web-technologies",
+        "name": "Juara 3 LKS Web Technologies",
+        "description": "Piagam Juara 3 LKS SMK Kabupaten Kudus bidang Web Technologies atas nama Jihad Al Qudsi, SMK Muhammadiyah Kudus, Maret 2024.",
+        "credentialCategory": "award",
+        "inLanguage": "id",
+        "dateCreated": "2024-03-07",
+        "recognizedBy": {
+          "@id": "https://jihadalqudsi.my.id/sertifikat.html#org-mkks"
+        },
+        "image": {
+          "@id": "https://jihadalqudsi.my.id/sertifikat.html#img-juara-3-lks-web-technologies"
+        }
       },
       {
         "@type": "ImageObject",
@@ -154,7 +395,71 @@
         "contentUrl": "https://jihadalqudsi.my.id/understanding_bussiness_process.jpg",
         "width": 1500,
         "height": 844,
-        "caption": "Sertifikat MySkill Understanding Business Process atas nama Jihad Al Qudsi, 27 November 2026"
+        "caption": "Sertifikat Course Completion MySkill berjudul Understanding Business Process atas nama Jihad Al Qudsi, tanggal 27 November 2026"
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://jihadalqudsi.my.id/sertifikat.html#img-understanding-data",
+        "url": "https://jihadalqudsi.my.id/understanding_data.jpg",
+        "contentUrl": "https://jihadalqudsi.my.id/understanding_data.jpg",
+        "width": 1500,
+        "height": 844,
+        "caption": "Sertifikat Course Completion MySkill berjudul Understanding Data atas nama Jihad Al Qudsi, tanggal 26 November 2026",
+        "representativeOfPage": true
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://jihadalqudsi.my.id/sertifikat.html#img-microsoft-excel-2019-associate",
+        "url": "https://jihadalqudsi.my.id/sertifikat-microsoft-excel-2019-associate.jpg",
+        "contentUrl": "https://jihadalqudsi.my.id/sertifikat-microsoft-excel-2019-associate.jpg",
+        "width": 1600,
+        "height": 1236,
+        "caption": "Sertifikat Microsoft Office Specialist Excel 2019 Associate atas nama Jihad Al Qudsi, 27 September 2026"
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://jihadalqudsi.my.id/sertifikat.html#img-workshop-ui-ux-design",
+        "url": "https://jihadalqudsi.my.id/sertifikat-workshop-ui-ux-himapro-si-umk.jpg",
+        "contentUrl": "https://jihadalqudsi.my.id/sertifikat-workshop-ui-ux-himapro-si-umk.jpg",
+        "width": 1600,
+        "height": 1132,
+        "caption": "Sertifikat peserta Workshop UI/UX Design Himapro Sistem Informasi Universitas Muria Kudus atas nama Jihad Al Qudsi, 11 November 2023"
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://jihadalqudsi.my.id/sertifikat.html#img-introduction-information-security",
+        "url": "https://jihadalqudsi.my.id/sertifikat-pengantar-keamanan-informasi-cyber-academy.jpg",
+        "contentUrl": "https://jihadalqudsi.my.id/sertifikat-pengantar-keamanan-informasi-cyber-academy.jpg",
+        "width": 1181,
+        "height": 837,
+        "caption": "Sertifikat Certificate of Completion Introduction to Information Security dari Cyber Academy atas nama Jihad Al Qudsi, 11 November 2023"
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://jihadalqudsi.my.id/sertifikat.html#img-mengenal-pemrograman-komputer",
+        "url": "https://jihadalqudsi.my.id/sertifikat-mengenal-pemrograman-komputer-codepolitan.jpg",
+        "contentUrl": "https://jihadalqudsi.my.id/sertifikat-mengenal-pemrograman-komputer-codepolitan.jpg",
+        "width": 1128,
+        "height": 799,
+        "caption": "Sertifikat kelas Mengenal Pemrograman Komputer dari CodePolitan atas nama Jihad Al Qudsi, 22 Mei 2023"
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://jihadalqudsi.my.id/sertifikat.html#img-unity-14-data-mining",
+        "url": "https://jihadalqudsi.my.id/piagam-unity-14-data-mining-uny-2026.jpg",
+        "contentUrl": "https://jihadalqudsi.my.id/piagam-unity-14-data-mining-uny-2026.jpg",
+        "width": 1414,
+        "height": 2000,
+        "caption": "Piagam penghargaan peserta Data Mining UNITY #14 Universitas Negeri Yogyakarta 2026 untuk tim Universitas Muria Kudus, termasuk Jihad Al Qudsi"
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://jihadalqudsi.my.id/sertifikat.html#img-juara-3-lks-web-technologies",
+        "url": "https://jihadalqudsi.my.id/piagam-juara-3-lks-web-technologies-kudus-2024.jpg",
+        "contentUrl": "https://jihadalqudsi.my.id/piagam-juara-3-lks-web-technologies-kudus-2024.jpg",
+        "width": 1136,
+        "height": 1664,
+        "caption": "Piagam Juara 3 Lomba Kompetensi Siswa SMK Kabupaten Kudus bidang Web Technologies atas nama Jihad Al Qudsi, Maret 2024"
       }
     ]
   }
@@ -219,59 +524,147 @@
         </nav>
         <h1 id="sertifikat-title"><span class="about__line">Bukti belajar,</span> <span class="about__brush">sertifikat saya</span></h1>
         <span class="about__slash" aria-hidden="true"></span>
-        <p>Sertifikat resmi Jihad Al Qudsi dari MySkill.</p>
+        <p>Sertifikat dan piagam resmi Jihad Al Qudsi.</p>
       </header>
 
       <div class="chapter__body">
         <p class="cert-intro">
-          Halaman ini memuat sertifikat kursus e-learning yang saya selesaikan di <strong>MySkill</strong>, platform belajar online di Indonesia.
-          Keduanya berada di topik <strong>Basic Data</strong> dan diterbitkan atas nama <strong>Jihad Al Qudsi</strong> pada November 2026.
-          Daftar akan bertambah seiring kursus dan pelatihan baru yang saya ikuti.
+          Halaman ini memuat sertifikat kursus, sertifikasi, workshop, dan piagam lomba milik <strong>Jihad Al Qudsi</strong>,
+          mulai dari <strong>MySkill</strong>, <strong>Microsoft</strong>, CodePolitan, dan Cyber Academy, sampai UNITY Universitas Negeri Yogyakarta
+          dan Lomba Kompetensi Siswa SMK Kabupaten Kudus. Daftar akan bertambah seiring kursus dan kompetisi baru yang saya ikuti.
         </p>
 
-        <ol class="cert-list">
-          <li class="cert" id="understanding-data">
-            <a class="work__frame" href="understanding_data.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka sertifikat Understanding Data ukuran penuh di tab baru">
+        <div class="cert-group" id="kursus-sertifikasi">
+          <h2 class="cert-group__title">Kursus dan sertifikasi</h2>
+          <ol class="cert-list">
+          <li class="cert" id="understanding-business-process" style="--ar: 1500 / 844">
+            <a class="work__frame" href="understanding_bussiness_process.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka Understanding Business Process ukuran penuh di tab baru">
               <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i><b>Certificate of Course Completion</b></span>
               <span class="work__screen">
-                <img src="understanding_data.jpg" alt="Sertifikat Course Completion MySkill berjudul Understanding Data atas nama Jihad Al Qudsi, tanggal 26 November 2026" width="1500" height="844" decoding="async">
+                <img src="understanding_bussiness_process.jpg" alt="Sertifikat Course Completion MySkill berjudul Understanding Business Process atas nama Jihad Al Qudsi, tanggal 27 November 2026" width="1500" height="844" decoding="async">
               </span>
             </a>
             <div class="cert__info">
               <span class="tag">MySkill · Basic Data</span>
-              <h2 class="cert__title">Understanding Data</h2>
-              <p>Kursus e-learning pengantar yang mengenalkan konsep dasar data. Sertifikat ini membuktikan bahwa Jihad Al Qudsi telah menyelesaikan kursus tersebut di MySkill.</p>
-              <dl class="cert__meta">
-                <div><dt>Penerbit</dt><dd>MySkill</dd></div>
-                <div><dt>Topik</dt><dd>Basic Data</dd></div>
-                <div><dt>Tanggal</dt><dd><time datetime="2026-11-26">26 November 2026</time></dd></div>
-                <div><dt>Durasi belajar</dt><dd>1 jam</dd></div>
-              </dl>
-              <a class="text-link" href="understanding_data.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
-
-          <li class="cert" id="understanding-business-process">
-            <a class="work__frame" href="understanding_bussiness_process.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka sertifikat Understanding Business Process ukuran penuh di tab baru">
-              <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i><b>Certificate of Course Completion</b></span>
-              <span class="work__screen">
-                <img src="understanding_bussiness_process.jpg" alt="Sertifikat Course Completion MySkill berjudul Understanding Business Process atas nama Jihad Al Qudsi, tanggal 27 November 2026" width="1500" height="844" loading="lazy" decoding="async">
-              </span>
-            </a>
-            <div class="cert__info">
-              <span class="tag">MySkill · Basic Data</span>
-              <h2 class="cert__title">Understanding Business Process</h2>
+              <h3 class="cert__title">Understanding Business Process</h3>
               <p>Kursus e-learning pengantar tentang proses bisnis, bagian penting untuk memahami alur kerja sebuah sistem informasi. Sertifikat ini membuktikan bahwa Jihad Al Qudsi telah menyelesaikannya di MySkill.</p>
-              <dl class="cert__meta">
-                <div><dt>Penerbit</dt><dd>MySkill</dd></div>
-                <div><dt>Topik</dt><dd>Basic Data</dd></div>
-                <div><dt>Tanggal</dt><dd><time datetime="2026-11-27">27 November 2026</time></dd></div>
-                <div><dt>Durasi belajar</dt><dd>1 jam</dd></div>
-              </dl>
+              <dl class="cert__meta"><div><dt>Penerbit</dt><dd>MySkill</dd></div><div><dt>Topik</dt><dd>Basic Data</dd></div><div><dt>Tanggal</dt><dd><time datetime="2026-11-27">27 November 2026</time></dd></div><div><dt>Durasi belajar</dt><dd>1 jam</dd></div></dl>
               <a class="text-link" href="understanding_bussiness_process.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span aria-hidden="true">↗</span></a>
             </div>
           </li>
-        </ol>
+          <li class="cert" id="understanding-data" style="--ar: 1500 / 844">
+            <a class="work__frame" href="understanding_data.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka Understanding Data ukuran penuh di tab baru">
+              <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i><b>Certificate of Course Completion</b></span>
+              <span class="work__screen">
+                <img src="understanding_data.jpg" alt="Sertifikat Course Completion MySkill berjudul Understanding Data atas nama Jihad Al Qudsi, tanggal 26 November 2026" width="1500" height="844" loading="lazy" decoding="async">
+              </span>
+            </a>
+            <div class="cert__info">
+              <span class="tag">MySkill · Basic Data</span>
+              <h3 class="cert__title">Understanding Data</h3>
+              <p>Kursus e-learning pengantar yang mengenalkan konsep dasar data. Sertifikat ini membuktikan bahwa Jihad Al Qudsi telah menyelesaikan kursus tersebut di MySkill.</p>
+              <dl class="cert__meta"><div><dt>Penerbit</dt><dd>MySkill</dd></div><div><dt>Topik</dt><dd>Basic Data</dd></div><div><dt>Tanggal</dt><dd><time datetime="2026-11-26">26 November 2026</time></dd></div><div><dt>Durasi belajar</dt><dd>1 jam</dd></div></dl>
+              <a class="text-link" href="understanding_data.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          <li class="cert" id="microsoft-excel-2019-associate" style="--ar: 1600 / 1236">
+            <a class="work__frame" href="sertifikat-microsoft-excel-2019-associate.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka Microsoft Office Specialist: Excel 2019 Associate ukuran penuh di tab baru">
+              <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i><b>Microsoft Office Specialist</b></span>
+              <span class="work__screen">
+                <img src="sertifikat-microsoft-excel-2019-associate.jpg" alt="Sertifikat Microsoft Office Specialist Excel 2019 Associate atas nama Jihad Al Qudsi, 27 September 2026" width="1600" height="1236" loading="lazy" decoding="async">
+              </span>
+            </a>
+            <div class="cert__info">
+              <span class="tag">Microsoft · Sertifikasi</span>
+              <h3 class="cert__title">Microsoft Office Specialist: Excel 2019 Associate</h3>
+              <p>Sertifikasi resmi Microsoft Office Specialist untuk Excel 2019 tingkat Associate. Sertifikat ini menyatakan bahwa Jihad Al Qudsi memenuhi persyaratan untuk diakui sebagai Microsoft Office Specialist, dan dapat diperiksa keasliannya lewat Certiport.</p>
+              <dl class="cert__meta"><div><dt>Penerbit</dt><dd>Microsoft (Certiport)</dd></div><div><dt>Tingkat</dt><dd>Excel 2019 Associate</dd></div><div><dt>Tanggal</dt><dd><time datetime="2026-09-27">27 September 2026</time></dd></div><div><dt>Masa berlaku</dt><dd>5 tahun sejak terbit</dd></div></dl>
+              <a class="text-link" href="sertifikat-microsoft-excel-2019-associate.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          <li class="cert" id="workshop-ui-ux-design" style="--ar: 1600 / 1132">
+            <a class="work__frame" href="sertifikat-workshop-ui-ux-himapro-si-umk.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka Workshop UI/UX Design ukuran penuh di tab baru">
+              <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i><b>Sertifikat Peserta</b></span>
+              <span class="work__screen">
+                <img src="sertifikat-workshop-ui-ux-himapro-si-umk.jpg" alt="Sertifikat peserta Workshop UI/UX Design Himapro Sistem Informasi Universitas Muria Kudus atas nama Jihad Al Qudsi, 11 November 2023" width="1600" height="1132" loading="lazy" decoding="async">
+              </span>
+            </a>
+            <div class="cert__info">
+              <span class="tag">Himapro SI UMK · Workshop</span>
+              <h3 class="cert__title">Workshop UI/UX Design</h3>
+              <p>Sertifikat peserta Workshop UI/UX Design bertema transformasi kreatif melalui desain UI/UX yang inovatif. Acara diselenggarakan Himapro Sistem Informasi Universitas Muria Kudus bersama Skilvul di Kudus.</p>
+              <dl class="cert__meta"><div><dt>Penyelenggara</dt><dd>Himapro SI Universitas Muria Kudus</dd></div><div><dt>Peran</dt><dd>Peserta</dd></div><div><dt>Tanggal</dt><dd><time datetime="2023-11-11">11 November 2023</time></dd></div><div><dt>Lokasi</dt><dd>Kudus</dd></div></dl>
+              <a class="text-link" href="sertifikat-workshop-ui-ux-himapro-si-umk.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          <li class="cert" id="introduction-information-security" style="--ar: 1181 / 837">
+            <a class="work__frame" href="sertifikat-pengantar-keamanan-informasi-cyber-academy.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka Introduction to Information Security ukuran penuh di tab baru">
+              <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i><b>Certificate of Completion</b></span>
+              <span class="work__screen">
+                <img src="sertifikat-pengantar-keamanan-informasi-cyber-academy.jpg" alt="Sertifikat Certificate of Completion Introduction to Information Security dari Cyber Academy atas nama Jihad Al Qudsi, 11 November 2023" width="1181" height="837" loading="lazy" decoding="async">
+              </span>
+            </a>
+            <div class="cert__info">
+              <span class="tag">Cyber Academy · Kursus</span>
+              <h3 class="cert__title">Introduction to Information Security</h3>
+              <p>Sertifikat penyelesaian kursus Introduction to Information Security dari Cyber Academy (Cyber Army Indonesia), yang menyatakan Jihad Al Qudsi memahami modul dan persyaratan kursusnya.</p>
+              <dl class="cert__meta"><div><dt>Penerbit</dt><dd>Cyber Academy</dd></div><div><dt>Topik</dt><dd>Keamanan informasi</dd></div><div><dt>Tanggal</dt><dd><time datetime="2023-11-11">11 November 2023</time></dd></div></dl>
+              <a class="text-link" href="sertifikat-pengantar-keamanan-informasi-cyber-academy.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          <li class="cert" id="mengenal-pemrograman-komputer" style="--ar: 1128 / 799">
+            <a class="work__frame" href="sertifikat-mengenal-pemrograman-komputer-codepolitan.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka Mengenal Pemrograman Komputer ukuran penuh di tab baru">
+              <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i><b>Certificate</b></span>
+              <span class="work__screen">
+                <img src="sertifikat-mengenal-pemrograman-komputer-codepolitan.jpg" alt="Sertifikat kelas Mengenal Pemrograman Komputer dari CodePolitan atas nama Jihad Al Qudsi, 22 Mei 2023" width="1128" height="799" loading="lazy" decoding="async">
+              </span>
+            </a>
+            <div class="cert__info">
+              <span class="tag">CodePolitan · Kelas Online</span>
+              <h3 class="cert__title">Mengenal Pemrograman Komputer</h3>
+              <p>Sertifikat penyelesaian kelas Mengenal Pemrograman Komputer dalam program Kelas Online CodePolitan, platform belajar pemrograman berbahasa Indonesia.</p>
+              <dl class="cert__meta"><div><dt>Penerbit</dt><dd>CodePolitan</dd></div><div><dt>Program</dt><dd>Kelas Online</dd></div><div><dt>Tanggal</dt><dd><time datetime="2023-05-22">22 Mei 2023</time></dd></div></dl>
+              <a class="text-link" href="sertifikat-mengenal-pemrograman-komputer-codepolitan.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          </ol>
+        </div>
+
+        <div class="cert-group" id="lomba-penghargaan">
+          <h2 class="cert-group__title">Lomba dan penghargaan</h2>
+          <ol class="cert-list">
+          <li class="cert cert--portrait" id="unity-14-data-mining" style="--ar: 1414 / 2000">
+            <a class="work__frame" href="piagam-unity-14-data-mining-uny-2026.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka UNITY #14: Peserta Data Mining ukuran penuh di tab baru">
+              <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i><b>Piagam Penghargaan</b></span>
+              <span class="work__screen">
+                <img src="piagam-unity-14-data-mining-uny-2026.jpg" alt="Piagam penghargaan peserta Data Mining UNITY #14 Universitas Negeri Yogyakarta 2026 untuk tim Universitas Muria Kudus, termasuk Jihad Al Qudsi" width="1414" height="2000" loading="lazy" decoding="async">
+              </span>
+            </a>
+            <div class="cert__info">
+              <span class="tag">Universitas Negeri Yogyakarta · Lomba</span>
+              <h3 class="cert__title">UNITY #14: Peserta Data Mining</h3>
+              <p>Piagam penghargaan sebagai peserta kategori Data Mining dalam UNY National Information Technology Competition (UNITY) #14 Tahun 2026, diikuti bersama tim dari Universitas Muria Kudus. Kompetisi ini diikuti 424 mahasiswa dalam 191 tim dari 68 perguruan tinggi.</p>
+              <dl class="cert__meta"><div><dt>Penyelenggara</dt><dd>Universitas Negeri Yogyakarta</dd></div><div><dt>Peran</dt><dd>Peserta Data Mining</dd></div><div><dt>Tanggal</dt><dd>30 Mei sampai 7 Juni 2026</dd></div><div><dt>Asal kampus</dt><dd>Universitas Muria Kudus</dd></div></dl>
+              <a class="text-link" href="piagam-unity-14-data-mining-uny-2026.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          <li class="cert cert--portrait" id="juara-3-lks-web-technologies" style="--ar: 1136 / 1664">
+            <a class="work__frame" href="piagam-juara-3-lks-web-technologies-kudus-2024.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka Juara 3 LKS Web Technologies ukuran penuh di tab baru">
+              <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i><b>Piagam Penghargaan</b></span>
+              <span class="work__screen">
+                <img src="piagam-juara-3-lks-web-technologies-kudus-2024.jpg" alt="Piagam Juara 3 Lomba Kompetensi Siswa SMK Kabupaten Kudus bidang Web Technologies atas nama Jihad Al Qudsi, Maret 2024" width="1136" height="1664" loading="lazy" decoding="async">
+              </span>
+            </a>
+            <div class="cert__info">
+              <span class="tag">MKKS SMK Kudus · Juara</span>
+              <h3 class="cert__title">Juara 3 LKS Web Technologies</h3>
+              <p>Juara 3 Lomba Kompetensi Siswa (LKS) SMK Kabupaten Kudus bidang Web Technologies, mewakili SMK Muhammadiyah Kudus. Lomba diselenggarakan pada 2 sampai 6 Maret 2024.</p>
+              <dl class="cert__meta"><div><dt>Penyelenggara</dt><dd>MKKS SMK Kabupaten Kudus</dd></div><div><dt>Hasil</dt><dd>Juara 3</dd></div><div><dt>Bidang</dt><dd>Web Technologies</dd></div><div><dt>Tanggal</dt><dd>2 sampai 6 Maret 2024</dd></div></dl>
+              <a class="text-link" href="piagam-juara-3-lks-web-technologies-kudus-2024.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          </ol>
+        </div>
 
         <div class="cert-back">
           <a class="button button--primary" href="/">Kembali ke portofolio <span aria-hidden="true">↗</span></a>
