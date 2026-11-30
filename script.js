@@ -1117,18 +1117,6 @@ if (contactForm) contactForm.addEventListener("submit", async function (event) {
     navTexts.forEach(function (el, i) { if (el.__sx) run(el, { delay: 250 + i * 70 }); });
   });
 
-  // Arahkan kursor ke tulisan: diacak sebentar lagi.
-  if (fine) {
-    const again = function (el) {
-      el.addEventListener("pointerenter", function () {
-        if (el.classList.contains("sx-done")) run(el, { quick: true });
-      });
-    };
-    headParts.forEach(function (list) { list.forEach(again); });
-    smalls.forEach(function (el) { if (el.__sx) again(el); });
-    navTexts.forEach(function (el) { if (el.__sx) again(el); });
-  }
-
   // ---------- Paragraf: kata naik satu per satu ----------
   const paras = all(".chapter--ink .chapter__head p, .cert-intro, .work__text > p, .cert__info > p, .trail p, .about__text");
   paras.forEach(function (p) {
