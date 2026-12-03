@@ -74,16 +74,22 @@ function menuSedangTerbuka() {
   return tombolMenu.getAttribute("aria-expanded") === "true";
 }
 
+// Tulisan di tombol berganti: "Menu" saat tertutup, "Tutup" saat terbuka
+const labelMenu = tombolMenu.querySelector("span");
+
+function aturMenu(terbuka) {
+  tombolMenu.setAttribute("aria-expanded", String(terbuka));
+  menuNavigasi.classList.toggle("terbuka", terbuka);
+  labelMenu.textContent = terbuka ? "Tutup" : "Menu";
+}
+
 function tutupMenu() {
-  tombolMenu.setAttribute("aria-expanded", "false");
-  menuNavigasi.classList.remove("terbuka");
+  aturMenu(false);
 }
 
 // Klik tombol Menu: buka jika tertutup, tutup jika terbuka
 tombolMenu.addEventListener("click", function () {
-  const akanDibuka = !menuSedangTerbuka();
-  tombolMenu.setAttribute("aria-expanded", String(akanDibuka));
-  menuNavigasi.classList.toggle("terbuka", akanDibuka);
+  aturMenu(!menuSedangTerbuka());
 });
 
 // Klik salah satu menu: tutup menu
