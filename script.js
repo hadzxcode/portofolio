@@ -13,6 +13,7 @@
    6. Latar titik-titik
    7. Animasi muncul saat gulir
    8. Efek paralaks (gerak pelan saat gulir)
+   9. Layar muat (animasi pembuka)
    ========================================================= */
 
 
@@ -441,3 +442,79 @@ function siapkanParalaks() {
 }
 
 siapkanParalaks();
+
+
+/* =========================================================
+   9. LAYAR MUAT (ANIMASI PEMBUKA)
+   Langkahnya:
+   1. Angka dan garis bergerak dari 0 ke 100 selama DURASI_MUAT.
+   2. Kalau halaman belum selesai dimuat, angka berhenti di 99 dan menunggu.
+   3. Setelah 100, layar naik ke atas lalu dihapus dari halaman.
+   Layar hanya tampil sekali per kunjungan. Tanda "sudah tampil" disimpan di sessionStorage.
+   ========================================================= */
+const DURASI_MUAT = 1800;  // lama angka berjalan dari 0 ke 100 (milidetik). Mau lebih cepat? Kecilkan.
+
+function jalankanLayarMuat() {
+  const layar = document.querySelector(".layar-muat");
+  if (!layar) return; // halaman ini tidak punya layar muat (misalnya halaman sertifikat)
+
+  // Pengguna memilih "kurangi gerakan": langsung buka tanpa animasi
+  if (kurangiGerakan) {
+    elemenHtml.classList.remove("memuat");
+    layar.remove();
+    return;
+  }
+
+  const angka = layar.querySelector(".muat-angka");
+  const isiGaris = layar.querySelector(".muat-isi");
+  let waktuMulai = null;
+  let halamanSiap = document.readyState === "complete";
+
+  // Catat bahwa layar muat sudah tampil, supaya tidak muncul lagi di kunjungan ini
+  try {
+    sessionStorage.setItem("sudahMuat", "ya");
+  } catch (galat) {
+    // Penyimpanan diblokir. Tidak masalah, layar muat akan tampil lagi lain kali.
+  }
+
+  window.addEventListener("load", function () {
+    halamanSiap = true;
+  });
+
+  // Menaikkan layar, lalu menghapusnya setelah animasi naik selesai
+  function bukaLayar() {
+    layar.classList.add("selesai");
+    elemenHtml.classList.remove("memuat"); // gulir halaman aktif lagi
+
+    setTimeout(function () {
+      layar.remove();
+    }, 1100);
+  }
+
+  // Dipanggil di setiap bingkai animasi
+  function gerakkan(waktu) {
+    if (waktuMulai === null) waktuMulai = waktu;
+
+    // kemajuan: 0 sampai 1 sesuai waktu berjalan
+    const kemajuan = Math.min((waktu - waktuMulai) / DURASI_MUAT, 1);
+
+    // Gerak melambat di akhir (supaya terasa halus)
+    let tampil = 1 - Math.pow(1 - kemajuan, 3);
+
+    // Halaman belum siap? Tahan di 99
+    if (!halamanSiap) tampil = Math.min(tampil, 0.99);
+
+    angka.textContent = Math.round(tampil * 100);
+    isiGaris.style.transform = "scaleX(" + tampil + ")";
+
+    if (kemajuan < 1 || !halamanSiap) {
+      requestAnimationFrame(gerakkan);
+    } else {
+      setTimeout(bukaLayar, 300); // jeda sebentar di 100 sebelum naik
+    }
+  }
+
+  requestAnimationFrame(gerakkan);
+}
+
+jalankanLayarMuat();
