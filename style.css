@@ -24,6 +24,7 @@
    15. EFEK HOVER (semua hover ada di sini)
    16. Layar kecil (HP dan tablet)
    17. Kurangi gerakan
+   18. Layar muat (animasi pembuka)
    ========================================================= */
 
 
@@ -1192,3 +1193,105 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
     transition: none !important;
   }
 }
+
+
+/* =========================================================
+   18. LAYAR MUAT (animasi pembuka)
+   Satu layar penuh yang menutupi halaman saat pertama dibuka.
+   Isinya: nama muncul dari bawah, angka 0 sampai 100, dan garis tipis
+   yang terisi. Setelah selesai, layar naik ke atas dan halaman terlihat.
+   Angka dan garisnya digerakkan oleh script.js bagian 9.
+   ========================================================= */
+
+/* Selama layar muat tampil, halaman di belakangnya tidak bisa digulir */
+.memuat body { overflow: hidden; }
+
+.layar-muat {
+  display: none;                 /* tidak tampil kalau JavaScript mati */
+  position: fixed;
+  inset: 0;
+  z-index: 9999;                 /* paling depan, menutupi bar atas juga */
+  grid-template-rows: 1fr auto;  /* baris atas: nama. baris bawah: angka dan garis. */
+  padding: var(--tepi);
+  background: var(--latar);
+  color: var(--tulisan);
+  transition: transform 1s var(--gerak-halus);
+
+  /* Pengaman: kalau script.js gagal jalan, layar menghilang sendiri setelah 8 detik */
+  animation: muat-darurat 0s 8s forwards;
+}
+
+.js .layar-muat { display: grid; }
+.tanpa-muat .layar-muat { display: none; }   /* sudah pernah tampil, jangan tampil lagi */
+
+/* Saat selesai: layar naik ke atas */
+.layar-muat.selesai { transform: translateY(-100%); }
+
+/* Nama dan keterangan */
+.muat-tengah {
+  align-self: center;
+  justify-self: center;
+  text-align: center;
+  transition: opacity .4s ease;
+}
+
+.muat-nama {
+  margin: 0;
+  overflow: hidden;              /* menyembunyikan nama yang masih di bawah garis */
+  font: 600 clamp(1.5rem, 4.5vw, 2.5rem)/1.35 var(--huruf);
+  letter-spacing: -.01em;
+}
+
+.muat-nama span {
+  display: block;
+  transform: translateY(110%);
+  animation: muat-naik 1s .2s var(--gerak-halus) forwards;
+}
+
+.muat-peran {
+  margin: .6rem 0 0;
+  color: var(--redup);
+  font: 500 .75rem var(--huruf);
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: muat-muncul .8s .8s ease forwards;
+}
+
+/* Angka dan garis di bagian bawah */
+.muat-bawah {
+  display: grid;
+  gap: .9rem;
+  justify-items: end;            /* angka di kanan */
+  transition: opacity .4s ease;
+}
+
+.muat-angka {
+  color: var(--redup);
+  font: 500 .85rem var(--huruf);
+  font-variant-numeric: tabular-nums;   /* lebar angka sama, jadi tidak bergoyang */
+  letter-spacing: .1em;
+}
+
+.muat-garis {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--garis);
+}
+
+.muat-isi {
+  display: block;
+  height: 100%;
+  background: var(--tulisan);
+  transform: scaleX(0);          /* diisi oleh script.js */
+  transform-origin: left;
+}
+
+/* Saat layar naik, isinya memudar lebih dulu */
+.layar-muat.selesai .muat-tengah,
+.layar-muat.selesai .muat-bawah { opacity: 0; }
+
+@keyframes muat-naik   { to { transform: translateY(0); } }
+@keyframes muat-muncul { to { opacity: 1; } }
+@keyframes muat-darurat { to { visibility: hidden; pointer-events: none; } }
