@@ -7,7 +7,7 @@
   <!-- ========================================================
        SEO HALAMAN SERTIFIKAT
        URL halaman: https://jihadalqudsi.my.id/sertifikat.html
-       Halaman ini dibuat oleh skrip pembuat, tetapi bisa diubah manual: salin satu blok <li class="cert"> di bawah,
+       Halaman ini dibuat oleh skrip pembuat, tetapi bisa diubah manual: salin satu blok <li class="sertifikat"> di bawah,
        lalu tambahkan satu objek credential dan ImageObject di JSON-LD, dan satu entri <image:image> di sitemap.xml.
        ======================================================== -->
   <title>Sertifikat Jihad Al Qudsi | MySkill, Microsoft, UNITY &amp; LKS</title>
@@ -18,7 +18,7 @@
   <link rel="canonical" href="https://jihadalqudsi.my.id/sertifikat.html">
   <link rel="alternate" hreflang="id" href="https://jihadalqudsi.my.id/sertifikat.html">
   <link rel="alternate" hreflang="x-default" href="https://jihadalqudsi.my.id/sertifikat.html">
-  <meta name="theme-color" content="#070b0d">
+  <meta name="theme-color" content="#0b0c0f">
   <meta name="format-detection" content="telephone=no">
 
   <!-- Open Graph -->
@@ -474,78 +474,84 @@
   }
   </script>
 
+
   <script>
-    // Pasang tema sebelum halaman digambar supaya tidak berkedip.
+    // Memasang tema sebelum halaman digambar, supaya layar tidak berkedip.
+    // Tema yang tersimpan di browser dibaca dulu. Kalau belum ada, pakai tema gelap.
     (function () {
-      var theme = "dark";
-      try { theme = localStorage.getItem("theme") === "light" ? "light" : "dark"; } catch (e) {}
-      document.documentElement.setAttribute("data-theme", theme);
+      var tema = "gelap";
+      try { tema = localStorage.getItem("tema") === "terang" ? "terang" : "gelap"; } catch (e) {}
+      document.documentElement.setAttribute("data-tema", tema);
+      // Kelas "js" menandakan JavaScript aktif. CSS memakainya untuk menu di HP.
+      document.documentElement.classList.add("js");
     })();
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&amp;text=%E5%BF%8D%E5%AD%A6%E3%81%B3%E3%81%AE%E9%81%93%E5%A3%B1%E5%BC%90%E5%8F%82%E7%B5%8C%E6%8A%80%E4%BD%9C%E6%96%87&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
-<body class="page-cert">
-  <a class="skip-link" href="#konten">Lewati ke konten</a>
+<body>
+  <a class="lewati" href="#konten">Lewati ke konten</a>
 
-  <!-- NAVBAR: sama dengan halaman utama, tautan bagian memakai awalan "/" -->
-  <header class="site-header">
-    <a class="brand" href="/" aria-label="Jihad Al Qudsi, ke halaman utama">
-      <span class="brand__mark" aria-hidden="true">J</span>
-      <span class="brand__text">
-        <strong>JIHAD</strong>
-        <small>Portofolio Web</small>
-      </span>
+  <!-- ========================================================
+       BAR ATAS: sama dengan halaman utama.
+       Tautan ke bagian di halaman utama ditulis index.html#nama-bagian
+       ======================================================== -->
+  <header class="bar-atas">
+    <a class="logo" href="index.html" aria-label="Jihad Al Qudsi, ke halaman utama">
+      <span>Jihad Al Qudsi</span>
     </a>
 
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigasi">
-      <span class="menu-toggle__label">Menu</span>
-      <span class="menu-toggle__icon" aria-hidden="true"></span>
+    <button class="tombol-menu" type="button" aria-expanded="false" aria-controls="navigasi">
+      <span>Menu</span>
     </button>
 
-    <nav class="site-nav" id="navigasi" aria-label="Navigasi utama">
-      <a href="/#home">Home</a>
-      <a href="/#about">Tentang</a>
-      <a href="/#experience">Pengalaman</a>
-      <a href="/#skill">Skill</a>
-      <a href="/#project">Proyek</a>
-      <a class="site-nav__contact" href="/#contact">Hubungi saya <span aria-hidden="true">↗</span></a>
+    <nav class="menu-navigasi" id="navigasi" aria-label="Navigasi utama">
+      <a href="index.html#beranda">Home</a>
+      <a href="index.html#tentang">Tentang</a>
+      <a href="index.html#pengalaman">Pengalaman</a>
+      <a href="index.html#keahlian">Skill</a>
+      <a href="index.html#proyek">Proyek</a>
+      <a href="index.html#kontak">Hubungi saya <span class="panah" aria-hidden="true">→</span></a>
     </nav>
 
-    <button class="theme-toggle" type="button" aria-label="Ganti ke mode siang" title="Ganti tema">
-      <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
-      <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    <button class="tombol-tema" type="button" aria-label="Ganti ke mode siang" title="Ganti tema">
+      <svg class="ikon-matahari" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+      <svg class="ikon-bulan" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
     </button>
   </header>
 
   <main id="konten">
-    <section class="chapter chapter--ink" id="sertifikat" aria-labelledby="sertifikat-title">
-      <div class="sec-bg" aria-hidden="true"><i class="sec-bg__glow"></i><b class="sec-bg__kanji">学</b></div>
-
-      <header class="chapter__head">
-        <nav class="crumbs" aria-label="Jejak halaman">
-          <a href="/">Beranda</a> <span aria-hidden="true">/</span> <span>Sertifikat</span>
+    <!-- ========================================================
+         DAFTAR SERTIFIKAT
+         Menambah sertifikat baru:
+         1. Salin satu blok <li class="sertifikat"> di bawah.
+         2. Tambahkan satu baris di daftar loncat paling atas.
+         3. Tambahkan data di JSON-LD (kepala halaman) dan sitemap.xml.
+         --rasio diisi lebar / tinggi gambar, contoh: 1500 / 844
+         ======================================================== -->
+    <section class="bagian halaman-sertifikat" id="sertifikat" aria-labelledby="judul-sertifikat">
+      <header class="bagian-kepala">
+        <nav class="remah-roti" aria-label="Jejak halaman">
+          <a href="index.html">Beranda</a> <span aria-hidden="true">/</span> <span>Sertifikat</span>
         </nav>
-        <h1 id="sertifikat-title"><span class="about__line">Bukti belajar,</span> <span class="about__brush">sertifikat saya</span></h1>
-        <span class="about__slash" aria-hidden="true"></span>
+        <h1 id="judul-sertifikat">Bukti belajar, sertifikat saya</h1>
         <p>Sertifikat dan piagam resmi Jihad Al Qudsi.</p>
       </header>
 
-      <div class="chapter__body">
-        <p class="cert-intro">
+      <div class="bagian-isi">
+        <p class="sertifikat-pengantar">
           Halaman ini memuat sertifikat kursus, sertifikasi, workshop, dan piagam lomba milik <strong>Jihad Al Qudsi</strong>,
           mulai dari <strong>MySkill</strong>, <strong>Microsoft</strong>, CodePolitan, dan Cyber Academy, sampai UNITY Universitas Negeri Yogyakarta
           dan Lomba Kompetensi Siswa SMK Kabupaten Kudus. Daftar akan bertambah seiring kursus dan kompetisi baru yang saya ikuti.
         </p>
 
-        <nav class="cert-more" aria-label="Daftar sertifikat">
-          <h2 class="cert-group__title">Daftar sertifikat</h2>
-          <ul class="cert-more__list">
+        <nav class="daftar-lompat" aria-label="Daftar sertifikat">
+          <h2 class="judul-kelompok">Daftar sertifikat</h2>
+          <ul>
             <li><a href="#understanding-business-process"><span>MySkill · Basic Data</span><b>Understanding Business Process</b></a></li>
             <li><a href="#understanding-data"><span>MySkill · Basic Data</span><b>Understanding Data</b></a></li>
             <li><a href="#microsoft-excel-2019-associate"><span>Microsoft · Sertifikasi</span><b>Microsoft Office Specialist: Excel 2019 Associate</b></a></li>
@@ -557,199 +563,187 @@
           </ul>
         </nav>
 
-        <div class="cert-group" id="kursus-sertifikasi">
-          <h2 class="cert-group__title">Kursus dan sertifikasi</h2>
-          <ol class="cert-list">
-          <li class="cert" id="understanding-business-process" style="--ar: 1500 / 844">
-            <a class="work__frame" href="understanding_bussiness_process.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka Understanding Business Process ukuran penuh di tab baru">
-              <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i><b>Certificate of Course Completion</b></span>
-              <span class="work__screen">
+        <div class="kelompok-sertifikat" id="kursus-sertifikasi">
+          <h2 class="judul-kelompok">Kursus dan sertifikasi</h2>
+          <ol class="daftar-sertifikat">
+          <li class="sertifikat" id="understanding-business-process" style="--rasio: 1500 / 844">
+            <a class="karya-bingkai" href="understanding_bussiness_process.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka Understanding Business Process ukuran penuh di tab baru">
+              <span class="karya-layar">
                 <img src="understanding_bussiness_process.jpg" alt="Sertifikat Course Completion MySkill berjudul Understanding Business Process atas nama Jihad Al Qudsi, tanggal 27 November 2026" width="1500" height="844" decoding="async">
               </span>
+              <span class="karya-lencana" aria-hidden="true">Buka ukuran penuh <span class="panah-serong">↗</span></span>
             </a>
-            <div class="cert__info">
-              <span class="tag">MySkill · Basic Data</span>
-              <h3 class="cert__title">Understanding Business Process</h3>
+            <div class="sertifikat-info">
+              <span class="kategori">MySkill · Basic Data</span>
+              <h3 class="sertifikat-judul">Understanding Business Process</h3>
               <p>Kursus e-learning pengantar tentang proses bisnis, bagian penting untuk memahami alur kerja sebuah sistem informasi. Sertifikat ini membuktikan bahwa Jihad Al Qudsi telah menyelesaikannya di MySkill.</p>
-              <dl class="cert__meta"><div><dt>Penerbit</dt><dd>MySkill</dd></div><div><dt>Topik</dt><dd>Basic Data</dd></div><div><dt>Tanggal</dt><dd><time datetime="2026-11-27">27 November 2026</time></dd></div><div><dt>Durasi belajar</dt><dd>1 jam</dd></div></dl>
-              <a class="text-link" href="understanding_bussiness_process.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span aria-hidden="true">↗</span></a>
+              <dl class="sertifikat-data"><div><dt>Penerbit</dt><dd>MySkill</dd></div><div><dt>Topik</dt><dd>Basic Data</dd></div><div><dt>Tanggal</dt><dd><time datetime="2026-11-27">27 November 2026</time></dd></div><div><dt>Durasi belajar</dt><dd>1 jam</dd></div></dl>
+              <a class="tautan-teks" href="understanding_bussiness_process.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span class="panah-serong" aria-hidden="true">↗</span></a>
             </div>
           </li>
-          <li class="cert" id="understanding-data" style="--ar: 1500 / 844">
-            <a class="work__frame" href="understanding_data.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka Understanding Data ukuran penuh di tab baru">
-              <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i><b>Certificate of Course Completion</b></span>
-              <span class="work__screen">
+          <li class="sertifikat" id="understanding-data" style="--rasio: 1500 / 844">
+            <a class="karya-bingkai" href="understanding_data.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka Understanding Data ukuran penuh di tab baru">
+              <span class="karya-layar">
                 <img src="understanding_data.jpg" alt="Sertifikat Course Completion MySkill berjudul Understanding Data atas nama Jihad Al Qudsi, tanggal 26 November 2026" width="1500" height="844" loading="lazy" decoding="async">
               </span>
+              <span class="karya-lencana" aria-hidden="true">Buka ukuran penuh <span class="panah-serong">↗</span></span>
             </a>
-            <div class="cert__info">
-              <span class="tag">MySkill · Basic Data</span>
-              <h3 class="cert__title">Understanding Data</h3>
+            <div class="sertifikat-info">
+              <span class="kategori">MySkill · Basic Data</span>
+              <h3 class="sertifikat-judul">Understanding Data</h3>
               <p>Kursus e-learning pengantar yang mengenalkan konsep dasar data. Sertifikat ini membuktikan bahwa Jihad Al Qudsi telah menyelesaikan kursus tersebut di MySkill.</p>
-              <dl class="cert__meta"><div><dt>Penerbit</dt><dd>MySkill</dd></div><div><dt>Topik</dt><dd>Basic Data</dd></div><div><dt>Tanggal</dt><dd><time datetime="2026-11-26">26 November 2026</time></dd></div><div><dt>Durasi belajar</dt><dd>1 jam</dd></div></dl>
-              <a class="text-link" href="understanding_data.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span aria-hidden="true">↗</span></a>
+              <dl class="sertifikat-data"><div><dt>Penerbit</dt><dd>MySkill</dd></div><div><dt>Topik</dt><dd>Basic Data</dd></div><div><dt>Tanggal</dt><dd><time datetime="2026-11-26">26 November 2026</time></dd></div><div><dt>Durasi belajar</dt><dd>1 jam</dd></div></dl>
+              <a class="tautan-teks" href="understanding_data.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span class="panah-serong" aria-hidden="true">↗</span></a>
             </div>
           </li>
-          <li class="cert" id="microsoft-excel-2019-associate" style="--ar: 1600 / 1236">
-            <a class="work__frame" href="sertifikat-microsoft-excel-2019-associate.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka Microsoft Office Specialist: Excel 2019 Associate ukuran penuh di tab baru">
-              <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i><b>Microsoft Office Specialist</b></span>
-              <span class="work__screen">
+          <li class="sertifikat" id="microsoft-excel-2019-associate" style="--rasio: 1600 / 1236">
+            <a class="karya-bingkai" href="sertifikat-microsoft-excel-2019-associate.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka Microsoft Office Specialist: Excel 2019 Associate ukuran penuh di tab baru">
+              <span class="karya-layar">
                 <img src="sertifikat-microsoft-excel-2019-associate.jpg" alt="Sertifikat Microsoft Office Specialist Excel 2019 Associate atas nama Jihad Al Qudsi, 27 September 2026" width="1600" height="1236" loading="lazy" decoding="async">
               </span>
+              <span class="karya-lencana" aria-hidden="true">Buka ukuran penuh <span class="panah-serong">↗</span></span>
             </a>
-            <div class="cert__info">
-              <span class="tag">Microsoft · Sertifikasi</span>
-              <h3 class="cert__title">Microsoft Office Specialist: Excel 2019 Associate</h3>
+            <div class="sertifikat-info">
+              <span class="kategori">Microsoft · Sertifikasi</span>
+              <h3 class="sertifikat-judul">Microsoft Office Specialist: Excel 2019 Associate</h3>
               <p>Sertifikasi resmi Microsoft Office Specialist untuk Excel 2019 tingkat Associate. Sertifikat ini menyatakan bahwa Jihad Al Qudsi memenuhi persyaratan untuk diakui sebagai Microsoft Office Specialist, dan dapat diperiksa keasliannya lewat Certiport.</p>
-              <dl class="cert__meta"><div><dt>Penerbit</dt><dd>Microsoft (Certiport)</dd></div><div><dt>Tingkat</dt><dd>Excel 2019 Associate</dd></div><div><dt>Tanggal</dt><dd><time datetime="2026-09-27">27 September 2026</time></dd></div><div><dt>Masa berlaku</dt><dd>5 tahun sejak terbit</dd></div></dl>
-              <a class="text-link" href="sertifikat-microsoft-excel-2019-associate.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span aria-hidden="true">↗</span></a>
+              <dl class="sertifikat-data"><div><dt>Penerbit</dt><dd>Microsoft (Certiport)</dd></div><div><dt>Tingkat</dt><dd>Excel 2019 Associate</dd></div><div><dt>Tanggal</dt><dd><time datetime="2026-09-27">27 September 2026</time></dd></div><div><dt>Masa berlaku</dt><dd>5 tahun sejak terbit</dd></div></dl>
+              <a class="tautan-teks" href="sertifikat-microsoft-excel-2019-associate.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span class="panah-serong" aria-hidden="true">↗</span></a>
             </div>
           </li>
-          <li class="cert" id="workshop-ui-ux-design" style="--ar: 1600 / 1132">
-            <a class="work__frame" href="sertifikat-workshop-ui-ux-himapro-si-umk.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka Workshop UI/UX Design ukuran penuh di tab baru">
-              <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i><b>Sertifikat Peserta</b></span>
-              <span class="work__screen">
+          <li class="sertifikat" id="workshop-ui-ux-design" style="--rasio: 1600 / 1132">
+            <a class="karya-bingkai" href="sertifikat-workshop-ui-ux-himapro-si-umk.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka Workshop UI/UX Design ukuran penuh di tab baru">
+              <span class="karya-layar">
                 <img src="sertifikat-workshop-ui-ux-himapro-si-umk.jpg" alt="Sertifikat peserta Workshop UI/UX Design Himapro Sistem Informasi Universitas Muria Kudus atas nama Jihad Al Qudsi, 11 November 2023" width="1600" height="1132" loading="lazy" decoding="async">
               </span>
+              <span class="karya-lencana" aria-hidden="true">Buka ukuran penuh <span class="panah-serong">↗</span></span>
             </a>
-            <div class="cert__info">
-              <span class="tag">Himapro SI UMK · Workshop</span>
-              <h3 class="cert__title">Workshop UI/UX Design</h3>
+            <div class="sertifikat-info">
+              <span class="kategori">Himapro SI UMK · Workshop</span>
+              <h3 class="sertifikat-judul">Workshop UI/UX Design</h3>
               <p>Sertifikat peserta Workshop UI/UX Design bertema transformasi kreatif melalui desain UI/UX yang inovatif. Acara diselenggarakan Himapro Sistem Informasi Universitas Muria Kudus bersama Skilvul di Kudus.</p>
-              <dl class="cert__meta"><div><dt>Penyelenggara</dt><dd>Himapro SI Universitas Muria Kudus</dd></div><div><dt>Peran</dt><dd>Peserta</dd></div><div><dt>Tanggal</dt><dd><time datetime="2023-11-11">11 November 2023</time></dd></div><div><dt>Lokasi</dt><dd>Kudus</dd></div></dl>
-              <a class="text-link" href="sertifikat-workshop-ui-ux-himapro-si-umk.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span aria-hidden="true">↗</span></a>
+              <dl class="sertifikat-data"><div><dt>Penyelenggara</dt><dd>Himapro SI Universitas Muria Kudus</dd></div><div><dt>Peran</dt><dd>Peserta</dd></div><div><dt>Tanggal</dt><dd><time datetime="2023-11-11">11 November 2023</time></dd></div><div><dt>Lokasi</dt><dd>Kudus</dd></div></dl>
+              <a class="tautan-teks" href="sertifikat-workshop-ui-ux-himapro-si-umk.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span class="panah-serong" aria-hidden="true">↗</span></a>
             </div>
           </li>
-          <li class="cert" id="introduction-information-security" style="--ar: 1181 / 837">
-            <a class="work__frame" href="sertifikat-pengantar-keamanan-informasi-cyber-academy.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka Introduction to Information Security ukuran penuh di tab baru">
-              <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i><b>Certificate of Completion</b></span>
-              <span class="work__screen">
+          <li class="sertifikat" id="introduction-information-security" style="--rasio: 1181 / 837">
+            <a class="karya-bingkai" href="sertifikat-pengantar-keamanan-informasi-cyber-academy.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka Introduction to Information Security ukuran penuh di tab baru">
+              <span class="karya-layar">
                 <img src="sertifikat-pengantar-keamanan-informasi-cyber-academy.jpg" alt="Sertifikat Certificate of Completion Introduction to Information Security dari Cyber Academy atas nama Jihad Al Qudsi, 11 November 2023" width="1181" height="837" loading="lazy" decoding="async">
               </span>
+              <span class="karya-lencana" aria-hidden="true">Buka ukuran penuh <span class="panah-serong">↗</span></span>
             </a>
-            <div class="cert__info">
-              <span class="tag">Cyber Academy · Kursus</span>
-              <h3 class="cert__title">Introduction to Information Security</h3>
+            <div class="sertifikat-info">
+              <span class="kategori">Cyber Academy · Kursus</span>
+              <h3 class="sertifikat-judul">Introduction to Information Security</h3>
               <p>Sertifikat penyelesaian kursus Introduction to Information Security dari Cyber Academy (Cyber Army Indonesia), yang menyatakan Jihad Al Qudsi memahami modul dan persyaratan kursusnya.</p>
-              <dl class="cert__meta"><div><dt>Penerbit</dt><dd>Cyber Academy</dd></div><div><dt>Topik</dt><dd>Keamanan informasi</dd></div><div><dt>Tanggal</dt><dd><time datetime="2023-11-11">11 November 2023</time></dd></div></dl>
-              <a class="text-link" href="sertifikat-pengantar-keamanan-informasi-cyber-academy.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span aria-hidden="true">↗</span></a>
+              <dl class="sertifikat-data"><div><dt>Penerbit</dt><dd>Cyber Academy</dd></div><div><dt>Topik</dt><dd>Keamanan informasi</dd></div><div><dt>Tanggal</dt><dd><time datetime="2023-11-11">11 November 2023</time></dd></div></dl>
+              <a class="tautan-teks" href="sertifikat-pengantar-keamanan-informasi-cyber-academy.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span class="panah-serong" aria-hidden="true">↗</span></a>
             </div>
           </li>
-          <li class="cert" id="mengenal-pemrograman-komputer" style="--ar: 1128 / 799">
-            <a class="work__frame" href="sertifikat-mengenal-pemrograman-komputer-codepolitan.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka Mengenal Pemrograman Komputer ukuran penuh di tab baru">
-              <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i><b>Certificate</b></span>
-              <span class="work__screen">
+          <li class="sertifikat" id="mengenal-pemrograman-komputer" style="--rasio: 1128 / 799">
+            <a class="karya-bingkai" href="sertifikat-mengenal-pemrograman-komputer-codepolitan.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka Mengenal Pemrograman Komputer ukuran penuh di tab baru">
+              <span class="karya-layar">
                 <img src="sertifikat-mengenal-pemrograman-komputer-codepolitan.jpg" alt="Sertifikat kelas Mengenal Pemrograman Komputer dari CodePolitan atas nama Jihad Al Qudsi, 22 Mei 2023" width="1128" height="799" loading="lazy" decoding="async">
               </span>
+              <span class="karya-lencana" aria-hidden="true">Buka ukuran penuh <span class="panah-serong">↗</span></span>
             </a>
-            <div class="cert__info">
-              <span class="tag">CodePolitan · Kelas Online</span>
-              <h3 class="cert__title">Mengenal Pemrograman Komputer</h3>
+            <div class="sertifikat-info">
+              <span class="kategori">CodePolitan · Kelas Online</span>
+              <h3 class="sertifikat-judul">Mengenal Pemrograman Komputer</h3>
               <p>Sertifikat penyelesaian kelas Mengenal Pemrograman Komputer dalam program Kelas Online CodePolitan, platform belajar pemrograman berbahasa Indonesia.</p>
-              <dl class="cert__meta"><div><dt>Penerbit</dt><dd>CodePolitan</dd></div><div><dt>Program</dt><dd>Kelas Online</dd></div><div><dt>Tanggal</dt><dd><time datetime="2023-05-22">22 Mei 2023</time></dd></div></dl>
-              <a class="text-link" href="sertifikat-mengenal-pemrograman-komputer-codepolitan.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span aria-hidden="true">↗</span></a>
+              <dl class="sertifikat-data"><div><dt>Penerbit</dt><dd>CodePolitan</dd></div><div><dt>Program</dt><dd>Kelas Online</dd></div><div><dt>Tanggal</dt><dd><time datetime="2023-05-22">22 Mei 2023</time></dd></div></dl>
+              <a class="tautan-teks" href="sertifikat-mengenal-pemrograman-komputer-codepolitan.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span class="panah-serong" aria-hidden="true">↗</span></a>
             </div>
           </li>
           </ol>
         </div>
 
-        <div class="cert-group" id="lomba-penghargaan">
-          <h2 class="cert-group__title">Lomba dan penghargaan</h2>
-          <ol class="cert-list">
-          <li class="cert cert--portrait" id="unity-14-data-mining" style="--ar: 1414 / 2000">
-            <a class="work__frame" href="piagam-unity-14-data-mining-uny-2026.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka UNITY #14: Peserta Data Mining ukuran penuh di tab baru">
-              <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i><b>Piagam Penghargaan</b></span>
-              <span class="work__screen">
+        <div class="kelompok-sertifikat" id="lomba-penghargaan">
+          <h2 class="judul-kelompok">Lomba dan penghargaan</h2>
+          <ol class="daftar-sertifikat">
+          <li class="sertifikat sertifikat-tegak" id="unity-14-data-mining" style="--rasio: 1414 / 2000">
+            <a class="karya-bingkai" href="piagam-unity-14-data-mining-uny-2026.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka UNITY #14: Peserta Data Mining ukuran penuh di tab baru">
+              <span class="karya-layar">
                 <img src="piagam-unity-14-data-mining-uny-2026.jpg" alt="Piagam penghargaan peserta Data Mining UNITY #14 Universitas Negeri Yogyakarta 2026 untuk tim Universitas Muria Kudus, termasuk Jihad Al Qudsi" width="1414" height="2000" loading="lazy" decoding="async">
               </span>
+              <span class="karya-lencana" aria-hidden="true">Buka ukuran penuh <span class="panah-serong">↗</span></span>
             </a>
-            <div class="cert__info">
-              <span class="tag">Universitas Negeri Yogyakarta · Lomba</span>
-              <h3 class="cert__title">UNITY #14: Peserta Data Mining</h3>
+            <div class="sertifikat-info">
+              <span class="kategori">Universitas Negeri Yogyakarta · Lomba</span>
+              <h3 class="sertifikat-judul">UNITY #14: Peserta Data Mining</h3>
               <p>Piagam penghargaan sebagai peserta kategori Data Mining dalam UNY National Information Technology Competition (UNITY) #14 Tahun 2026, diikuti bersama tim dari Universitas Muria Kudus. Kompetisi ini diikuti 424 mahasiswa dalam 191 tim dari 68 perguruan tinggi.</p>
-              <dl class="cert__meta"><div><dt>Penyelenggara</dt><dd>Universitas Negeri Yogyakarta</dd></div><div><dt>Peran</dt><dd>Peserta Data Mining</dd></div><div><dt>Tanggal</dt><dd>30 Mei sampai 7 Juni 2026</dd></div><div><dt>Asal kampus</dt><dd>Universitas Muria Kudus</dd></div></dl>
-              <a class="text-link" href="piagam-unity-14-data-mining-uny-2026.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span aria-hidden="true">↗</span></a>
+              <dl class="sertifikat-data"><div><dt>Penyelenggara</dt><dd>Universitas Negeri Yogyakarta</dd></div><div><dt>Peran</dt><dd>Peserta Data Mining</dd></div><div><dt>Tanggal</dt><dd>30 Mei sampai 7 Juni 2026</dd></div><div><dt>Asal kampus</dt><dd>Universitas Muria Kudus</dd></div></dl>
+              <a class="tautan-teks" href="piagam-unity-14-data-mining-uny-2026.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span class="panah-serong" aria-hidden="true">↗</span></a>
             </div>
           </li>
-          <li class="cert cert--portrait" id="juara-3-lks-web-technologies" style="--ar: 1136 / 1664">
-            <a class="work__frame" href="piagam-juara-3-lks-web-technologies-kudus-2024.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka Juara 3 LKS Web Technologies ukuran penuh di tab baru">
-              <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i><b>Piagam Penghargaan</b></span>
-              <span class="work__screen">
+          <li class="sertifikat sertifikat-tegak" id="juara-3-lks-web-technologies" style="--rasio: 1136 / 1664">
+            <a class="karya-bingkai" href="piagam-juara-3-lks-web-technologies-kudus-2024.jpg" target="_blank" rel="noopener noreferrer" aria-label="Buka Juara 3 LKS Web Technologies ukuran penuh di tab baru">
+              <span class="karya-layar">
                 <img src="piagam-juara-3-lks-web-technologies-kudus-2024.jpg" alt="Piagam Juara 3 Lomba Kompetensi Siswa SMK Kabupaten Kudus bidang Web Technologies atas nama Jihad Al Qudsi, Maret 2024" width="1136" height="1664" loading="lazy" decoding="async">
               </span>
+              <span class="karya-lencana" aria-hidden="true">Buka ukuran penuh <span class="panah-serong">↗</span></span>
             </a>
-            <div class="cert__info">
-              <span class="tag">MKKS SMK Kudus · Juara</span>
-              <h3 class="cert__title">Juara 3 LKS Web Technologies</h3>
+            <div class="sertifikat-info">
+              <span class="kategori">MKKS SMK Kudus · Juara</span>
+              <h3 class="sertifikat-judul">Juara 3 LKS Web Technologies</h3>
               <p>Juara 3 Lomba Kompetensi Siswa (LKS) SMK Kabupaten Kudus bidang Web Technologies, mewakili SMK Muhammadiyah Kudus. Lomba diselenggarakan pada 2 sampai 6 Maret 2024.</p>
-              <dl class="cert__meta"><div><dt>Penyelenggara</dt><dd>MKKS SMK Kabupaten Kudus</dd></div><div><dt>Hasil</dt><dd>Juara 3</dd></div><div><dt>Bidang</dt><dd>Web Technologies</dd></div><div><dt>Tanggal</dt><dd>2 sampai 6 Maret 2024</dd></div></dl>
-              <a class="text-link" href="piagam-juara-3-lks-web-technologies-kudus-2024.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span aria-hidden="true">↗</span></a>
+              <dl class="sertifikat-data"><div><dt>Penyelenggara</dt><dd>MKKS SMK Kabupaten Kudus</dd></div><div><dt>Hasil</dt><dd>Juara 3</dd></div><div><dt>Bidang</dt><dd>Web Technologies</dd></div><div><dt>Tanggal</dt><dd>2 sampai 6 Maret 2024</dd></div></dl>
+              <a class="tautan-teks" href="piagam-juara-3-lks-web-technologies-kudus-2024.jpg" target="_blank" rel="noopener noreferrer">Lihat sertifikat ukuran penuh <span class="panah-serong" aria-hidden="true">↗</span></a>
             </div>
           </li>
           </ol>
         </div>
 
-        <div class="cert-back">
-          <a class="button button--primary" href="/">Kembali ke portofolio <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="/#contact">Hubungi saya <span aria-hidden="true">→</span></a>
+        <div class="sertifikat-kembali">
+          <a class="tombol" href="index.html">Kembali ke portofolio <span class="panah-serong" aria-hidden="true">↗</span></a>
+          <a class="tautan-teks" href="index.html#kontak">Hubungi saya <span class="panah" aria-hidden="true">→</span></a>
         </div>
+
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <span class="site-footer__mark" aria-hidden="true">JIHAD</span>
-    <div class="site-footer__inner">
-
-      <div class="site-footer__cta">
-        <p class="site-footer__kicker">Terbuka untuk diskusi</p>
-        <h2 class="site-footer__title">Punya ide atau proyek, mari kita bicarakan bersama.</h2>
-        <a class="button button--primary" href="mailto:jihadalqudsi01@gmail.com">jihadalqudsi01@gmail.com <span aria-hidden="true">↗</span></a>
+  <!-- ========================================================
+       KAKI HALAMAN: sama dengan halaman utama
+       ======================================================== -->
+  <footer class="kaki-halaman">
+    <div class="kaki-grid">
+      <div class="kaki-tentang">
+        <a class="logo" href="index.html" aria-label="Jihad Al Qudsi, ke halaman utama">
+          <span>Jihad Al Qudsi</span>
+        </a>
+        <p>Jihad Al Qudsi, mahasiswa Sistem Informasi yang sedang tekun belajar membuat website, satu proyek kecil demi satu proyek kecil.</p>
       </div>
 
-      <div class="site-footer__grid">
-        <div class="site-footer__about">
-          <a class="brand brand--footer" href="/" aria-label="Jihad Al Qudsi, ke halaman utama">
-            <span class="brand__mark" aria-hidden="true">J</span>
-            <span class="brand__text">
-              <strong>JIHAD</strong>
-              <small>Portofolio Web</small>
-            </span>
-          </a>
-          <p>Jihad Al Qudsi, mahasiswa Sistem Informasi yang sedang tekun belajar membuat website, satu proyek kecil demi satu proyek kecil.</p>
-        </div>
+      <nav class="kaki-kolom" aria-label="Jelajahi halaman">
+        <h3>Jelajahi</h3>
+        <ul>
+          <li><a href="index.html#beranda">Home</a></li>
+          <li><a href="index.html#tentang">Tentang</a></li>
+          <li><a href="index.html#pengalaman">Pengalaman</a></li>
+          <li><a href="index.html#keahlian">Skill</a></li>
+          <li><a href="index.html#proyek">Proyek</a></li>
+          <li><a href="sertifikat.html">Sertifikat</a></li>
+          <li><a href="index.html#kontak">Kontak</a></li>
+        </ul>
+      </nav>
 
-        <nav class="site-footer__col" aria-label="Jelajahi halaman">
-          <h3>Jelajahi</h3>
-          <ul>
-            <li><a href="/#home">Home</a></li>
-            <li><a href="/#about">Tentang</a></li>
-            <li><a href="/#experience">Pengalaman</a></li>
-            <li><a href="/#skill">Skill</a></li>
-            <li><a href="/#project">Proyek</a></li>
-            <li><a href="sertifikat.html">Sertifikat</a></li>
-            <li><a href="/#contact">Kontak</a></li>
-          </ul>
-        </nav>
+      <nav class="kaki-kolom" aria-label="Media sosial">
+        <h3>Sosial</h3>
+        <ul>
+          <li><a href="https://www.tiktok.com/@hadzxcode_real" target="_blank" rel="me noopener noreferrer">TikTok <span class="panah-serong" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.instagram.com/jhdalqdsii" target="_blank" rel="me noopener noreferrer">Instagram <span class="panah-serong" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/in/jihad-al-qudsi" target="_blank" rel="me noopener noreferrer">LinkedIn <span class="panah-serong" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/hadzxcode" target="_blank" rel="me noopener noreferrer">GitHub <span class="panah-serong" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+    </div>
 
-        <nav class="site-footer__col" aria-label="Media sosial">
-          <h3>Sosial</h3>
-          <ul>
-            <li><a href="https://www.tiktok.com/@hadzxcode_real" target="_blank" rel="me noopener noreferrer">TikTok <span aria-hidden="true">↗</span></a></li>
-            <li><a href="https://www.instagram.com/jhdalqdsii" target="_blank" rel="me noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a></li>
-            <li><a href="https://www.linkedin.com/in/jihad-al-qudsi" target="_blank" rel="me noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
-            <li><a href="https://github.com/hadzxcode" target="_blank" rel="me noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
-          </ul>
-        </nav>
-      </div>
-
-      <div class="site-footer__bar">
-        <p>&copy; <span id="tahun">2026</span> Jihad Al Qudsi. Seluruh hak dilindungi.</p>
-        <p class="site-footer__note">Dibuat sambil ngeprompt pak 😁</p>
-        <a class="site-footer__top" href="#sertifikat"><span>Kembali ke atas</span> <b aria-hidden="true">↑</b></a>
-      </div>
-
+    <div class="kaki-bawah">
+      <p>&copy; <span id="tahun">2026</span> Jihad Al Qudsi. Seluruh hak dilindungi.</p>
+      <p>Dibuat sambil ngeprompt pak 😁</p>
+      <a class="kaki-ke-atas" href="#sertifikat"><span>Kembali ke atas</span> <b class="panah-atas" aria-hidden="true">↑</b></a>
     </div>
   </footer>
 
