@@ -220,6 +220,13 @@
       document.documentElement.setAttribute("data-tema", tema);
       // Kelas "js" menandakan JavaScript aktif. CSS memakainya untuk menu di HP.
       document.documentElement.classList.add("js");
+
+      // Layar muat hanya tampil sekali per kunjungan (per tab).
+      // Kalau sudah pernah tampil, kelas "tanpa-muat" menyembunyikannya.
+      // Kalau belum, kelas "memuat" mengunci gulir selama layar muat tampil.
+      var sudahMuat = false;
+      try { sudahMuat = sessionStorage.getItem("sudahMuat") === "ya"; } catch (e) {}
+      document.documentElement.classList.add(sudahMuat ? "tanpa-muat" : "memuat");
     })();
   </script>
 
@@ -230,6 +237,22 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <!-- ========================================================
+       LAYAR MUAT
+       Tampil sebentar saat halaman dibuka, lalu naik ke atas.
+       Logikanya ada di script.js bagian 9, gayanya di style.css bagian 18.
+       ======================================================== -->
+  <div class="layar-muat" aria-hidden="true">
+    <div class="muat-tengah">
+      <p class="muat-nama"><span>Jihad Al Qudsi</span></p>
+      <p class="muat-peran"><span>Portofolio</span></p>
+    </div>
+    <div class="muat-bawah">
+      <span class="muat-angka">0</span>
+      <span class="muat-garis"><span class="muat-isi"></span></span>
+    </div>
+  </div>
+
   <a class="lewati" href="#konten">Lewati ke konten</a>
 
   <!-- ========================================================
