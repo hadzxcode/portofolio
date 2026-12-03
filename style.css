@@ -388,10 +388,8 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .huruf-isi {
   display: block;
   color: var(--tulisan);
-  -webkit-text-stroke: 0 var(--tulisan);   /* garis tepi huruf, awalnya 0 */
   transition: transform var(--waktu-sedang) var(--gerak-pegas),
-              color var(--waktu-sedang) var(--gerak-halus),
-              -webkit-text-stroke-width var(--waktu-sedang) var(--gerak-halus);
+              opacity var(--waktu-sedang) var(--gerak-halus);
   /* Animasi masuk saat halaman dibuka. Delay diatur per huruf di bawah. */
   animation: huruf-masuk 1.1s cubic-bezier(.2, .8, .2, 1) backwards;
 }
@@ -975,11 +973,13 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
    15. EFEK HOVER
    Semua efek saat kursor menyentuh elemen ada di bagian ini.
    Keadaan awal (sebelum hover) ada di bagian komponennya masing-masing.
-   Dibungkus (hover: hover) supaya HP tidak "tersangkut" efek hover.
+   Dibungkus (hover: hover), (hover: none) supaya efek jalan di semua perangkat:
+   mouse (hover: hover) dan layar sentuh atau mode responsif DevTools (hover: none).
+   Di layar sentuh, efek menyala saat elemen diketuk dan padam saat mengetuk tempat lain.
    Tips: kalau efek terasa terlalu cepat atau lambat, ubah
    --waktu-cepat, --waktu-sedang, --waktu-lambat di bagian 1.
    ========================================================= */
-@media (hover: hover) {
+@media (hover: hover), (hover: none) {
 
   /* ----- Logo ----- */
   .logo:hover { opacity: .7; }
@@ -1028,16 +1028,19 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
     scale: 1.15;
   }
 
-  /* ----- Nama besar: huruf naik dan jadi garis tepi.
-         Huruf di kiri dan kanannya ikut naik sedikit seperti gelombang. ----- */
-  .huruf:hover .huruf-isi {
-    transform: translateY(-.08em) scale(1.04);
-    color: transparent;
-    -webkit-text-stroke-width: .018em;
+  /* ----- Nama besar: efek sorot.
+         Huruf yang disentuh naik dan tetap terang. Huruf tetangganya naik
+         sedikit dan agak redup. Huruf lainnya meredup. ----- */
+  .beranda-nama:hover .huruf-isi { opacity: .3; }
+
+  .beranda-nama .huruf:hover .huruf-isi {
+    transform: translateY(-.06em) scale(1.03);
+    opacity: 1;
   }
-  .huruf:hover + .huruf .huruf-isi,
-  .huruf:has(+ .huruf:hover) .huruf-isi {
-    transform: translateY(-.035em);
+  .beranda-nama .huruf:hover + .huruf .huruf-isi,
+  .beranda-nama .huruf:has(+ .huruf:hover) .huruf-isi {
+    transform: translateY(-.025em);
+    opacity: .65;
   }
 
   /* ----- Foto beranda: berwarna dan membesar pelan ----- */
@@ -1119,13 +1122,51 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
     flex-wrap: wrap;
     gap: 0 1.2rem;
   }
-  .js .menu-navigasi { display: none; }
-  .js .menu-navigasi.terbuka {
+
+  /* Menu HP: panel yang turun dari bawah bar atas.
+     Tertutup: terpotong habis dari bawah (clip-path) dan tidak bisa disentuh.
+     Terbuka : clip-path dilepas, jadi panel "terbuka" ke bawah dengan halus. */
+  .js .menu-navigasi {
     display: grid;
-    padding-bottom: 1rem;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: .5rem var(--tepi) 1rem;
     max-height: calc(100svh - 4rem);
     overflow-y: auto;
+    background: var(--latar);
+    border-bottom: 1px solid var(--garis);
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition: clip-path .55s var(--gerak-halus),
+                visibility 0s .55s;   /* disembunyikan setelah animasi tutup selesai */
   }
+  .js .menu-navigasi.terbuka {
+    clip-path: inset(0);
+    visibility: visible;
+    transition: clip-path .55s var(--gerak-halus),
+                visibility 0s;
+  }
+
+  /* Tautan: memudar dan turun sedikit. Saat dibuka, muncul bergantian. */
+  .js .menu-navigasi a {
+    opacity: 0;
+    translate: 0 -.6rem;
+    transition: opacity .25s ease,
+                translate .25s ease;
+  }
+  .js .menu-navigasi.terbuka a {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity .45s ease calc(var(--urut, 0) * 55ms + .12s),
+                translate .6s var(--gerak-halus) calc(var(--urut, 0) * 55ms + .12s);
+  }
+  .js .menu-navigasi a:nth-child(2) { --urut: 1; }
+  .js .menu-navigasi a:nth-child(3) { --urut: 2; }
+  .js .menu-navigasi a:nth-child(4) { --urut: 3; }
+  .js .menu-navigasi a:nth-child(5) { --urut: 4; }
+  .js .menu-navigasi a:nth-child(6) { --urut: 5; }
   /* Tanpa JavaScript, bar atas tidak menempel supaya menu tidak menutupi layar */
   html:not(.js) .bar-atas { position: static; }
 
