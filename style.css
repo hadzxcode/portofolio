@@ -407,10 +407,17 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   position: relative;
   grid-column: 2;
   align-self: center;
-  width: 100%;
+  justify-self: end;             /* menempel ke kanan kolom */
+  width: min(100%, 26rem);       /* batas lebar: foto tidak jadi raksasa di layar lebar */
   aspect-ratio: 3 / 4.2;
   border: 1px solid var(--garis);
   overflow: hidden;
+
+  /* Kesan kedalaman: bayangan lembut berlapis + bingkai tipis yang bergeser dari foto */
+  box-shadow: 0 2px 6px rgb(0 0 0 / .12),
+              0 24px 48px -16px rgb(0 0 0 / .38);
+  outline: 1px solid var(--garis);
+  outline-offset: 12px;
   animation: foto-terbuka 1.2s cubic-bezier(.7, 0, .2, 1) .2s backwards;
 }
 .beranda-foto img {
@@ -425,7 +432,17 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   transition: filter var(--waktu-lambat) var(--gerak-halus),
               scale 1.4s var(--gerak-halus);
 }
+/* Lapisan gelap tipis di bagian bawah foto. Membuat foto terasa punya ruang dan
+   membuat teks keterangan lebih terbaca. */
+.beranda-foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / .32), transparent 40%);
+  pointer-events: none;
+}
 .beranda-foto figcaption {
+  z-index: 1;                    /* di atas lapisan gelap */
   position: absolute;
   left: 0;
   bottom: 0;
@@ -1178,6 +1195,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   }
   .beranda-foto {
     grid-column: 1;
+    justify-self: start;
     margin-bottom: 2.5rem;
   }
   .beranda-sosial { grid-column: 1; }
