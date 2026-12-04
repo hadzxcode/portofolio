@@ -410,6 +410,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   justify-self: end;             /* menempel ke kanan kolom */
   width: min(100%, 26rem);       /* batas lebar: foto tidak jadi raksasa di layar lebar */
   aspect-ratio: 374 / 500;
+  background: radial-gradient(closest-side, rgb(255 255 255 / .16), transparent);  /* cahaya agar hoodie hitam tidak tenggelam di mode gelap */
   overflow: hidden;
   animation: foto-terbuka 1.2s cubic-bezier(.7, 0, .2, 1) .2s backwards;
 }
@@ -428,12 +429,10 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   top: 10%;                      /* ruang kosong di atas laptop */
   left: 0;
   padding: .55rem .65rem;
-  background: linear-gradient(165deg, #2a2d34, #15171c);   /* tetap gelap di kedua tema */
-  color: #eceef1;
-  border: 1px solid rgb(255 255 255 / .14);
+  background: var(--aksen);                        /* otomatis terbalik: terang di mode gelap */
+  color: var(--tulisan-di-aksen);
   border-radius: 1.1rem 1.1rem .3rem 1.1rem;       /* sudut lancip = ekor, ke arah karakter */
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .14),
-              0 16px 32px -12px rgb(0 0 0 / .7);
+  box-shadow: 0 16px 32px -12px rgb(0 0 0 / .6);
   font-size: .78rem;
   font-weight: 500;
   line-height: 1.5;
@@ -1049,11 +1048,6 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   .beranda-nama .huruf:has(+ .huruf:hover) .huruf-isi {
     transform: translateY(-.025em);
     opacity: .65;
-  }
-
-  /* ----- Foto beranda: berwarna dan membesar pelan ----- */
-  .beranda-foto:hover > img {
-    scale: 1.03;
   }
 
   /* ----- Media sosial: warna naik dari bawah ----- */
