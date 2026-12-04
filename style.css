@@ -341,7 +341,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);   /* teks kiri, foto kanan */
   grid-template-rows: 1fr auto;                           /* baris 2 untuk media sosial */
   align-items: center;
-  gap: clamp(1rem, 5vw, 5rem);
+  gap: 0 clamp(1rem, 5vw, 5rem);
   min-height: calc(100svh - 4rem);
   padding: 0 var(--tepi);
   border-bottom: 1px solid var(--garis);
@@ -406,7 +406,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .beranda-foto {
   position: relative;
   grid-column: 2;
-  align-self: center;
+  align-self: end;               /* badan terpotong rata dengan garis bawah */
   justify-self: end;             /* menempel ke kanan kolom */
   width: min(100%, 26rem);       /* batas lebar: foto tidak jadi raksasa di layar lebar */
   aspect-ratio: 374 / 500;
@@ -423,18 +423,29 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   transition: scale 1.4s var(--gerak-halus);
 }
 .beranda-foto figcaption {
-  z-index: 1;                    /* di atas lapisan gelap */
+  z-index: 1;
   position: absolute;
-  left: .75rem;
-  right: .75rem;
-  bottom: .75rem;
-  padding: .7rem 1rem;
-  background: rgb(11 12 15 / .72);   /* gelap di kedua tema supaya selalu terbaca di atas foto */
-  backdrop-filter: blur(10px);
-  border: 1px solid rgb(255 255 255 / .18);
-  color: #eceef1;
+  top: 10%;                      /* ruang kosong di atas laptop */
+  left: 0;
+  max-width: 36%;
+  padding: .65rem .9rem;
+  background: var(--aksen);
+  color: var(--tulisan-di-aksen);
+  border-radius: 1rem;
   font-size: .85rem;
-  text-align: center;
+  font-weight: 500;
+  line-height: 1.4;
+}
+/* Ekor gelembung, mengarah ke kepala karakter */
+.beranda-foto figcaption::after {
+  content: "";
+  position: absolute;
+  left: calc(100% - 1px);
+  bottom: .8rem;
+  width: .8rem;
+  height: .8rem;
+  background: var(--aksen);
+  clip-path: polygon(0 0, 100% 100%, 0 80%);
 }
 
 @keyframes foto-terbuka {
@@ -1173,7 +1184,6 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   .beranda-foto {
     grid-column: 1;
     justify-self: start;
-    margin-bottom: 2.5rem;
   }
   .beranda-sosial { grid-column: 1; }
 
