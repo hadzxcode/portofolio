@@ -524,3 +524,27 @@ function jalankanLayarMuat() {
 }
 
 jalankanLayarMuat();
+
+
+/* Penanda gulir: 10 kotak + persentase di pojok kanan bawah (hiasan, scrollbar asli tetap ada) */
+(function () {
+  const penanda = document.createElement("div");
+  penanda.className = "penanda-gulir";
+  penanda.setAttribute("aria-hidden", "true");
+  penanda.innerHTML = "<span></span>" + "<i></i>".repeat(10);
+  document.body.append(penanda);
+
+  function perbarui() {
+    const jarak = document.documentElement.scrollHeight - window.innerHeight;
+    const persen = jarak > 0 ? Math.min(100, Math.max(0, Math.round(window.scrollY / jarak * 100))) : 0;
+    penanda.firstChild.textContent = persen + "%";
+    penanda.querySelectorAll("i").forEach(function (kotak, i) {
+      kotak.classList.toggle("terisi", persen >= (i + 1) * 10);
+    });
+  }
+
+  window.addEventListener("scroll", perbarui, { passive: true });
+  window.addEventListener("resize", perbarui);
+  window.addEventListener("load", perbarui);
+  perbarui();
+})();
