@@ -666,47 +666,81 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 /* =========================================================
    9. KEAHLIAN
    ========================================================= */
-.keahlian li {
+.keahlian-wadah { display: grid; gap: 2.5rem; }
+.keahlian-grup > h3 {
+  margin-bottom: 1.1rem;
+  color: var(--redup);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.keahlian {
   display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr) 3.5rem;   /* nama, batang, persen */
-  align-items: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
-  padding: .9rem 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.keahlian h3 { font-size: 1.3rem; }
-.keahlian b {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
+/* Kartu skill: papan abu-abu dengan sudut kanan atas terpotong (terlipat)
+   dan tepi bawah tebal yang lebih gelap, seperti tombol 3D.
+   Warna kartu diatur lewat variabel di bawah ini. */
+.keahlian {
+  --kartu: #cfd1d6;         /* warna badan kartu */
+  --kartu-bawah: #9a9da6;   /* warna tepi bawah yang tebal */
+  --kartu-lipat: #b3b6bd;   /* warna segitiga lipatan di pojok */
+  --kartu-isi: #14303d;     /* warna logo dan tulisan di kartu */
+  --potong: 1.5rem;         /* ukuran sudut yang terpotong */
+  --tebal-bawah: .45rem;    /* tebal tepi bawah */
 }
-
-/* Jalur abu-abu tempat batang terisi */
-.keahlian-jalur {
-  display: block;
-  height: .5rem;
-  background: var(--garis);
-  transition: scale var(--waktu-sedang) var(--gerak-halus);
-}
-/* Batang yang panjangnya mengikuti variabel --tingkat di HTML */
-.keahlian-isi {
+.keahlian-kartu {
   position: relative;
-  display: block;
-  width: var(--tingkat);
-  height: 100%;
-  overflow: hidden;
-  background: var(--aksen);
-  transform-origin: left;
-  transition: transform 1.3s var(--gerak-halus) .2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 7.5rem;
+  padding: 1.2rem .75rem calc(1.2rem + var(--tebal-bawah));
+  background: var(--kartu);
+  box-shadow: inset 0 calc(var(--tebal-bawah) * -1) 0 var(--kartu-bawah);
+  color: var(--kartu-isi);
+  text-align: center;
+  /* memotong pojok kanan atas */
+  clip-path: polygon(0 0, calc(100% - var(--potong)) 0, 100% var(--potong), 100% 100%, 0 100%);
+  transition: translate var(--waktu-sedang) var(--gerak-halus);
 }
-/* Kilau cahaya yang lewat saat hover */
-.keahlian-isi::after {
+/* Segitiga lipatan di pojok kanan atas */
+.keahlian-kartu::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .6), transparent);
-  translate: -100% 0;
+  top: 0;
+  right: 0;
+  width: var(--potong);
+  height: var(--potong);
+  background: linear-gradient(225deg, transparent 50%, var(--kartu-lipat) 50%);
+  pointer-events: none;
 }
-/* Keadaan awal sebelum terlihat: batang kosong */
-.keahlian li.menunggu .keahlian-isi { transform: scaleX(0); }
+.keahlian-ikon {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  color: var(--kartu-isi);
+  transition: color var(--waktu-sedang) var(--gerak-halus);
+}
+.keahlian-ikon svg { display: block; width: 100%; height: 100%; }
+/* Judul skill rata tengah terhadap deretan kartu */
+#keahlian .bagian-kepala {
+  position: static;
+  align-self: center;
+}
+.keahlian-kartu h4 {
+  margin: 0;
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
 
 .catatan {
   margin-top: 1rem;
@@ -1118,12 +1152,9 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   .riwayat li:hover > div { translate: .9rem 0; }
   .riwayat:hover li:not(:hover) { opacity: .4; }
 
-  /* ----- Keahlian: jalur menebal, kilau lewat ----- */
-  .keahlian li:hover .keahlian-jalur { scale: 1 2; }
-  .keahlian li:hover .keahlian-isi::after {
-    translate: 100% 0;
-    transition: translate 1s var(--gerak-halus);
-  }
+  /* ----- Keahlian: hanya warna logo yang muncul ----- */
+  .keahlian-kartu:hover { translate: 0 -.3rem; }
+  .keahlian-kartu:hover .keahlian-ikon { color: var(--warna); }
 
   /* ----- Gambar proyek dan sertifikat: zoom, gelap, label muncul ----- */
   .karya-bingkai:hover img { scale: 1.04; }
@@ -1258,14 +1289,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
     grid-template-columns: minmax(0, 1fr);
     gap: .4rem;
   }
-  .keahlian li {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: .4rem 1rem;
-  }
-  .keahlian-jalur {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
+  .keahlian { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 
