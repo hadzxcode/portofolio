@@ -373,10 +373,34 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   font-size: 1.15rem;
 }
 
-/* Nama besar "Jihad". Tiap huruf punya dua lapis:
-   .huruf      = kotak yang menangkap hover (tidak bergerak)
-   .huruf-isi  = huruf yang benar-benar bergerak
-   Dengan dua lapis, huruf tidak berkedip saat naik. */
+/* Ikon tangan melambai di deskripsi beranda */
+.lambai {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  margin-inline: .1em;
+  vertical-align: -.4em;
+  color: var(--tulisan);
+}
+.lambai svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 60% 90%;                 /* berputar dari pergelangan */
+  animation: melambai 2.4s ease-in-out infinite;
+}
+@keyframes melambai {
+  0%, 60%, 100% { rotate: 0deg; }
+  10%, 30% { rotate: 16deg; }
+  20%, 40% { rotate: -10deg; }
+  50% { rotate: 8deg; }
+}
+
+/* Nama besar "Jihad". Garis tepi dan isian cairnya diatur script.js bagian 11. */
 .beranda-nama {
   display: flex;
   padding-bottom: .06em;
@@ -388,8 +412,6 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .huruf-isi {
   display: block;
   color: var(--tulisan);
-  transition: transform var(--waktu-sedang) var(--gerak-pegas),
-              opacity var(--waktu-sedang) var(--gerak-halus);
   /* Animasi masuk saat halaman dibuka. Delay diatur per huruf di bawah. */
   animation: huruf-masuk 1.1s cubic-bezier(.2, .8, .2, 1) backwards;
 }
@@ -400,6 +422,29 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 
 @keyframes huruf-masuk {
   from { opacity: 0; translate: 0 .35em; filter: blur(12px); }
+}
+
+/* Efek isian cair: huruf asli jadi garis tepi, salinannya terisi di sekitar kursor */
+.beranda-nama.cair {
+  letter-spacing: -.01em;       /* garis tepi antarhuruf tidak bertabrakan */
+  position: relative;
+  align-self: flex-start;
+  touch-action: pan-y;
+}
+.cair .huruf-isi {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--garis-tegas);
+}
+.nama-isian {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+  clip-path: circle(0);
+}
+.cair .nama-isian .huruf-isi {
+  color: var(--tulisan);
+  -webkit-text-stroke: 0;
 }
 
 /* Foto di kanan */
@@ -1052,21 +1097,6 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   .tombol-tema:hover svg {
     rotate: 45deg;
     scale: 1.15;
-  }
-
-  /* ----- Nama besar: efek sorot.
-         Huruf yang disentuh naik dan tetap terang. Huruf tetangganya naik
-         sedikit dan agak redup. Huruf lainnya meredup. ----- */
-  .beranda-nama:hover .huruf-isi { opacity: .3; }
-
-  .beranda-nama .huruf:hover .huruf-isi {
-    transform: translateY(-.06em) scale(1.03);
-    opacity: 1;
-  }
-  .beranda-nama .huruf:hover + .huruf .huruf-isi,
-  .beranda-nama .huruf:has(+ .huruf:hover) .huruf-isi {
-    transform: translateY(-.025em);
-    opacity: .65;
   }
 
   /* ----- Media sosial: warna naik dari bawah ----- */
