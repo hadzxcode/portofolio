@@ -743,6 +743,25 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 }
 
 
+/* Kalender kontribusi GitHub: satu kolom = satu minggu, baris pertama = nama bulan */
+.kontribusi {
+  display: grid;
+  grid-template-rows: 1.4rem repeat(7, 10px);
+  grid-auto-columns: 10px;
+  gap: 3px;
+  margin-top: 1rem;
+  padding-bottom: .5rem;
+  overflow-x: auto;
+}
+.kontribusi[hidden] { display: none; }
+.kontribusi span { font-size: .75rem; line-height: 1; color: var(--redup); white-space: nowrap; }
+.kontribusi i { background: var(--garis); }
+.kontribusi i[data-level="1"] { background: color-mix(in srgb, var(--aksen) 35%, var(--latar)); }
+.kontribusi i[data-level="2"] { background: color-mix(in srgb, var(--aksen) 55%, var(--latar)); }
+.kontribusi i[data-level="3"] { background: color-mix(in srgb, var(--aksen) 75%, var(--latar)); }
+.kontribusi i[data-level="4"] { background: var(--aksen); }
+
+
 /* =========================================================
    11. KONTAK
    ========================================================= */
@@ -1164,6 +1183,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   .js .menu-navigasi a:nth-child(4) { --urut: 3; }
   .js .menu-navigasi a:nth-child(5) { --urut: 4; }
   .js .menu-navigasi a:nth-child(6) { --urut: 5; }
+  .js .menu-navigasi a:nth-child(7) { --urut: 6; }
   /* Tanpa JavaScript, bar atas tidak menempel supaya menu tidak menutupi layar */
   html:not(.js) .bar-atas { position: static; }
 
