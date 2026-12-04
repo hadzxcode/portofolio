@@ -526,25 +526,42 @@ function jalankanLayarMuat() {
 jalankanLayarMuat();
 
 
-/* Penanda gulir: 10 kotak + persentase di pojok kanan bawah (hiasan, scrollbar asli tetap ada) */
+/* Scrollbar kotak-kotak dengan persentase, menggantikan scrollbar asli (khusus mouse) */
 (function () {
-  const penanda = document.createElement("div");
-  penanda.className = "penanda-gulir";
-  penanda.setAttribute("aria-hidden", "true");
-  penanda.innerHTML = "<span></span>" + "<i></i>".repeat(10);
-  document.body.append(penanda);
+  const bar = document.createElement("div");
+  bar.className = "gulir";
+  bar.setAttribute("aria-hidden", "true");   // roda mouse dan keyboard tetap menggulir seperti biasa
+  bar.innerHTML = '<div class="gulir-pegangan"><span></span></div>';
+  document.body.append(bar);
+  document.documentElement.classList.add("gulir-kustom");
+  const pegangan = bar.firstChild;
+
+  function jarakGulir() { return document.documentElement.scrollHeight - window.innerHeight; }
 
   function perbarui() {
-    const jarak = document.documentElement.scrollHeight - window.innerHeight;
-    const persen = jarak > 0 ? Math.min(100, Math.max(0, Math.round(window.scrollY / jarak * 100))) : 0;
-    penanda.firstChild.textContent = persen + "%";
-    penanda.querySelectorAll("i").forEach(function (kotak, i) {
-      kotak.classList.toggle("terisi", persen >= (i + 1) * 10);
-    });
+    const jarak = jarakGulir();
+    const rasio = jarak > 0 ? Math.min(1, Math.max(0, window.scrollY / jarak)) : 0;
+    bar.hidden = jarak <= 0;
+    pegangan.style.top = rasio * (bar.clientHeight - pegangan.offsetHeight) + "px";
+    pegangan.firstChild.textContent = Math.round(rasio * 100) + "%";
   }
+
+  // Klik atau seret di mana saja pada bar
+  function geser(e) {
+    const rasio = (e.clientY - pegangan.offsetHeight / 2) / (bar.clientHeight - pegangan.offsetHeight);
+    window.scrollTo({ top: rasio * jarakGulir(), behavior: "instant" });
+  }
+  bar.addEventListener("pointerdown", function (e) {
+    e.preventDefault();
+    bar.setPointerCapture(e.pointerId);
+    geser(e);
+  });
+  bar.addEventListener("pointermove", function (e) {
+    if (bar.hasPointerCapture(e.pointerId)) geser(e);
+  });
 
   window.addEventListener("scroll", perbarui, { passive: true });
   window.addEventListener("resize", perbarui);
-  window.addEventListener("load", perbarui);
+  new ResizeObserver(perbarui).observe(document.body);
   perbarui();
 })();
