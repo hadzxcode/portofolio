@@ -365,7 +365,7 @@ const SELECTOR_ANIMASI_MUNCUL = [
   ".teks-tentang p",
   ".fakta div",
   ".riwayat li",
-  ".keahlian li",
+  ".keahlian-kartu",
   "#proyek .karya-bingkai",
   ".karya-info",
   ".form-kontak",
