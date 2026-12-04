@@ -731,6 +731,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   width: 1.3rem;
   height: 1.3rem;
   color: var(--kartu-isi);
+  transition: color var(--waktu-sedang) var(--gerak-halus);
 }
 .keahlian-ikon svg { display: block; width: 100%; height: 100%; }
 
@@ -1158,7 +1159,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 
   /* ----- Keahlian: tepi bawah kartu berganti ke warna logo ----- */
   .keahlian-kartu:hover { --kartu-bawah: var(--warna); }
-
+  .keahlian-kartu:hover .keahlian-ikon { color: var(--warna); }
   /* ----- Gambar proyek dan sertifikat: zoom, gelap, label muncul ----- */
   .karya-bingkai:hover img { scale: 1.04; }
   #proyek .karya-bingkai:hover img { scale: 1.14; }
