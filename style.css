@@ -695,7 +695,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   --tebal-bawah: .25rem;    /* tebal tepi bawah */
 }
 :root[data-tema="terang"] .keahlian {
-  --kartu: #b7b7b7;         /* warna badan kartu (mode terang) */
+  --kartu: #d7d7d7;         /* warna badan kartu (mode terang) */
   --kartu-lipat: #d5dcea;
 }
 .keahlian-kartu {
