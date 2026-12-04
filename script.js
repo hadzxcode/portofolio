@@ -15,6 +15,10 @@
    8. Efek paralaks (gerak pelan saat gulir)
    9. Layar muat (animasi pembuka)
    10. Kalender kontribusi GitHub
+
+   11. Isian cair pada nama besar
+
+
    ========================================================= */
 
 
@@ -610,4 +614,63 @@ jalankanLayarMuat();
     status.textContent = "Data kontribusi belum bisa dimuat. Silakan lihat langsung di profil GitHub.";
     kalender.hidden = true;
   }
+})();
+
+
+/* =========================================================
+   11. ISIAN CAIR PADA NAMA BESAR
+   Salinan huruf berwarna penuh ditumpuk di atas huruf bergaris,
+   lalu dipotong berbentuk gumpalan yang mengikuti kursor atau jari.
+   ========================================================= */
+(function () {
+  const nama = document.querySelector(".beranda-nama");
+  if (!nama) return;
+
+  const isian = document.createElement("span");
+  isian.className = "nama-isian";
+  isian.append(...Array.from(nama.children, (huruf) => huruf.cloneNode(true)));
+  nama.append(isian);
+  nama.classList.add("cair");
+
+  let x = 0, y = 0, tujuanX = 0, tujuanY = 0, jari = 0, aktif = false, bingkai = 0;
+
+  function gambar(waktu) {
+    const tujuanJari = aktif ? nama.offsetHeight * 0.48 : 0;
+    const laju = kurangiGerakan ? 1 : 0.12; // makin kecil, makin lambat mengekor
+    x += (tujuanX - x) * laju;
+    y += (tujuanY - y) * laju;
+    jari += (tujuanJari - jari) * laju;
+
+    if (!aktif && jari < 1) {
+      isian.style.clipPath = "circle(0)";
+      bingkai = 0;
+      return;
+    }
+
+    const detik = kurangiGerakan ? 0 : waktu / 1000;
+    const titik = [];
+    for (let i = 0; i < 48; i++) {
+      const sudut = (i / 48) * Math.PI * 2;
+      const r = jari * (1 + 0.1 * Math.sin(sudut * 3 + detik * 3) + 0.07 * Math.sin(sudut * 5 - detik * 4));
+      titik.push((x + Math.cos(sudut) * r).toFixed(1) + " " + (y + Math.sin(sudut) * r).toFixed(1));
+    }
+    isian.style.clipPath = 'path("M' + titik.join("L") + 'Z")';
+    bingkai = requestAnimationFrame(gambar);
+  }
+
+  function ikuti(kejadian) {
+    const kotak = nama.getBoundingClientRect();
+    tujuanX = kejadian.clientX - kotak.left;
+    tujuanY = kejadian.clientY - kotak.top;
+    if (!aktif && jari < 1) { x = tujuanX; y = tujuanY; } // mulai tepat di kursor
+    aktif = true;
+    if (!bingkai) bingkai = requestAnimationFrame(gambar);
+  }
+
+  function lepas() { aktif = false; }
+
+  nama.addEventListener("pointermove", ikuti);
+  nama.addEventListener("pointerdown", ikuti);
+  nama.addEventListener("pointerleave", lepas);
+  nama.addEventListener("pointercancel", lepas);
 })();
