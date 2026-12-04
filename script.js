@@ -412,7 +412,7 @@ siapkanAnimasiMuncul();
 function siapkanParalaks() {
   if (kurangiGerakan) return;
 
-  const fotoBeranda = document.querySelector(".beranda-foto img");
+  const fotoBeranda = document.querySelector(".beranda-foto > img");
   const isiBeranda = document.querySelector(".beranda-isi");
   const gambarProyek = document.querySelector("#proyek .karya-layar img");
 
