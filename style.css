@@ -1333,3 +1333,45 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 @keyframes muat-naik   { to { transform: translateY(0); } }
 @keyframes muat-muncul { to { opacity: 1; } }
 @keyframes muat-darurat { to { visibility: hidden; pointer-events: none; } }
+
+
+/* =========================================================
+   19. GULIR KOTAK-KOTAK
+   ========================================================= */
+::-webkit-scrollbar { width: 14px; }
+::-webkit-scrollbar-track {
+  background: var(--latar) repeating-linear-gradient(var(--garis) 0 8px, transparent 8px 12px);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--aksen);
+  border: 2px solid var(--latar);
+}
+/* Firefox tidak mengenal ::-webkit-scrollbar */
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: var(--aksen) var(--latar); }
+}
+
+.penanda-gulir {
+  position: fixed;
+  right: .75rem;
+  bottom: .75rem;
+  z-index: 25;
+  display: flex;
+  flex-direction: column-reverse;   /* terisi dari bawah ke atas */
+  align-items: center;
+  gap: 4px;
+  width: 3.25rem;
+  padding: .5rem 0;
+  background: var(--latar);
+  border: 1px solid var(--garis);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.penanda-gulir span { order: -1; margin-top: 4px; }
+.penanda-gulir i {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--garis);
+}
+.penanda-gulir i.terisi { background: var(--aksen); border-color: var(--aksen); }
