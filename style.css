@@ -409,50 +409,32 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   align-self: center;
   justify-self: end;             /* menempel ke kanan kolom */
   width: min(100%, 26rem);       /* batas lebar: foto tidak jadi raksasa di layar lebar */
-  aspect-ratio: 3 / 4.2;
-  border: 1px solid var(--garis);
+  aspect-ratio: 374 / 500;
   overflow: hidden;
-
-  /* Kesan kedalaman: bayangan lembut berlapis + bingkai tipis yang bergeser dari foto */
-  box-shadow: 0 2px 6px rgb(0 0 0 / .12),
-              0 24px 48px -16px rgb(0 0 0 / .38);
-  outline: 1px solid var(--garis);
-  outline-offset: 12px;
   animation: foto-terbuka 1.2s cubic-bezier(.7, 0, .2, 1) .2s backwards;
 }
 .beranda-foto img {
   position: absolute;
-  top: -12%;            /* lebih tinggi dari kotak, memberi ruang efek paralaks */
+  top: 0;
   left: 0;
   width: 100%;
-  height: 112%;
-  object-fit: cover;
-  object-position: 50% 30%;
-  filter: grayscale(1) contrast(1.05);
-  transition: filter var(--waktu-lambat) var(--gerak-halus),
-              scale 1.4s var(--gerak-halus);
-}
-/* Lapisan gelap tipis di bagian bawah foto. Membuat foto terasa punya ruang dan
-   membuat teks keterangan lebih terbaca. */
-.beranda-foto::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgb(0 0 0 / .32), transparent 40%);
-  pointer-events: none;
+  height: 100%;
+  object-fit: contain;
+  transition: scale 1.4s var(--gerak-halus);
 }
 .beranda-foto figcaption {
   z-index: 1;                    /* di atas lapisan gelap */
   position: absolute;
-  left: 0;
-  bottom: 0;
-  padding: .6rem 1rem;
-  background: var(--latar);
-  border: 1px solid var(--garis);
-  border-width: 1px 1px 0 0;
-  font-size: .9rem;
-  transition: background-color var(--waktu-sedang) var(--gerak-halus),
-              color var(--waktu-sedang) var(--gerak-halus);
+  left: .75rem;
+  right: .75rem;
+  bottom: .75rem;
+  padding: .7rem 1rem;
+  background: rgb(11 12 15 / .72);   /* gelap di kedua tema supaya selalu terbaca di atas foto */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgb(255 255 255 / .18);
+  color: #eceef1;
+  font-size: .85rem;
+  text-align: center;
 }
 
 @keyframes foto-terbuka {
@@ -1062,12 +1044,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 
   /* ----- Foto beranda: berwarna dan membesar pelan ----- */
   .beranda-foto:hover img {
-    filter: none;
-    scale: 1.06;
-  }
-  .beranda-foto:hover figcaption {
-    background: var(--aksen);
-    color: var(--tulisan-di-aksen);
+    scale: 1.03;
   }
 
   /* ----- Media sosial: warna naik dari bawah ----- */
