@@ -14,6 +14,7 @@
    7. Animasi muncul saat gulir
    8. Efek paralaks (gerak pelan saat gulir)
    9. Layar muat (animasi pembuka)
+   10. Kalender kontribusi GitHub
    ========================================================= */
 
 
@@ -564,4 +565,49 @@ jalankanLayarMuat();
   window.addEventListener("resize", perbarui);
   new ResizeObserver(perbarui).observe(document.body);
   perbarui();
+})();
+
+
+/* =========================================================
+   10. KALENDER KONTRIBUSI GITHUB
+   Data dari API publik (tanpa token), di-cache sekitar 1 jam oleh penyedianya.
+   ========================================================= */
+(async function () {
+  const kalender = document.querySelector(".kontribusi");
+  if (!kalender) return;
+  const status = document.querySelector(".kontribusi-total");
+
+  try {
+    const balasan = await fetch("https://github-contributions-api.jogruber.de/v4/" + kalender.dataset.user + "?y=last");
+    if (!balasan.ok) throw new Error(balasan.status);
+    const hari = (await balasan.json()).contributions.sort((a, b) => a.date.localeCompare(b.date));
+    const geser = new Date(hari[0].date).getUTCDay(); // 0 = Minggu
+    let total = 0;
+
+    hari.forEach(function (h, i) {
+      const tanggal = new Date(h.date);
+      const kolom = Math.floor((i + geser) / 7) + 1;
+      total += h.count;
+
+      const kotak = document.createElement("i");
+      kotak.dataset.level = h.level;
+      kotak.title = h.count + " kontribusi, " + h.date;
+      kotak.style.gridArea = (tanggal.getUTCDay() + 2) + " / " + kolom;
+      kalender.append(kotak);
+
+      if (tanggal.getUTCDate() === 1) {
+        const bulan = document.createElement("span");
+        bulan.textContent = tanggal.toLocaleDateString("id-ID", { month: "short", timeZone: "UTC" });
+        bulan.style.gridArea = "1 / " + kolom;
+        kalender.append(bulan);
+      }
+    });
+
+    status.textContent = total + " kontribusi dalam setahun terakhir";
+    kalender.setAttribute("aria-label", "Kalender kontribusi GitHub: " + status.textContent);
+    kalender.scrollLeft = kalender.scrollWidth; // di HP, tampilkan minggu terbaru dulu
+  } catch (galat) {
+    status.textContent = "Data kontribusi belum bisa dimuat. Silakan lihat langsung di profil GitHub.";
+    kalender.hidden = true;
+  }
 })();
