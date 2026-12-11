@@ -419,10 +419,10 @@ function siapkanParalaks() {
 
   const fotoBeranda = document.querySelector(".beranda-foto > img");
   const isiBeranda = document.querySelector(".beranda-isi");
-  const gambarProyek = document.querySelector("#proyek .karya-layar img");
+  const gambarProyek = document.querySelectorAll("#proyek .karya-layar img");
 
   // Halaman tanpa elemen-elemen ini (misalnya halaman sertifikat) tidak perlu paralaks
-  if (!fotoBeranda && !gambarProyek) return;
+  if (!fotoBeranda && !gambarProyek.length) return;
 
   let sudahDijadwalkan = false;
 
@@ -436,11 +436,11 @@ function siapkanParalaks() {
       isiBeranda.style.translate = "0 " + gulir * -0.06 + "px";
     }
 
-    if (gambarProyek) {
-      const kotak = gambarProyek.parentNode.getBoundingClientRect();
+    gambarProyek.forEach(function (gambar) {
+      const kotak = gambar.parentNode.getBoundingClientRect();
       const jarakDariTengah = kotak.top + kotak.height / 2 - window.innerHeight / 2;
-      gambarProyek.style.translate = "0 " + jarakDariTengah * -0.04 + "px";
-    }
+      gambar.style.translate = "0 " + jarakDariTengah * -0.04 + "px";
+    });
   }
 
   // Gulir bisa terjadi puluhan kali per detik. requestAnimationFrame membatasi
