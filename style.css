@@ -1494,6 +1494,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .sertifikat-tegak { grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); }
 
 #proyek article { max-width: 46rem; }
+#proyek .karya + .karya { margin-top: clamp(4rem, 8vw, 6rem); }
 #proyek .karya-bingkai {
   text-decoration: none;
   padding: 0 .5rem .5rem;
@@ -1503,7 +1504,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 }
 /* Bar atas jendela: tiga titik dan alamat website */
 #proyek .karya-bingkai::before {
-  content: "sorsinggih.vercel.app";
+  content: attr(data-alamat);
   display: block;
   padding: 0 3.5rem;
   background:
